@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sirkulasi - Perpustakaan FST</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-tab-indicator {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            height: 2px;
+            background-color: #325f9b;
+            transition: all 0.3s ease;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #c3c6ce;
+            border-radius: 10px;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-container": "#0a2947",
+                        "primary-fixed": "#d2e4ff",
+                        "on-secondary-container": "#194b86",
+                        "secondary": "#325f9b",
+                        "secondary-fixed": "#d5e3ff",
+                        "on-primary-fixed": "#001c37",
+                        "inverse-on-surface": "#f1f0f3",
+                        "on-tertiary-fixed": "#0b1c30",
+                        "secondary-fixed-dim": "#a7c8ff",
+                        "on-primary-fixed-variant": "#2e4868",
+                        "inverse-primary": "#aec8ee",
+                        "tertiary-container": "#19293d",
+                        "error-container": "#ffdad6",
+                        "on-surface": "#1a1c1e",
+                        "on-secondary-fixed": "#001c3b",
+                        "surface-bright": "#faf9fc",
+                        "surface-container-highest": "#e3e2e5",
+                        "surface-container": "#efedf0",
+                        "outline-variant": "#c3c6ce",
+                        "on-primary-container": "#7791b4",
+                        "surface-tint": "#466081",
+                        "on-tertiary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed": "#d3e4fe",
+                        "on-background": "#1a1c1e",
+                        "primary": "#00142a",
+                        "error": "#ba1a1a",
+                        "on-secondary-fixed-variant": "#124782",
+                        "secondary-container": "#93bdff",
+                        "tertiary-fixed-dim": "#b7c8e1",
+                        "on-surface-variant": "#43474d",
+                        "surface-dim": "#dad9dc",
+                        "surface": "#faf9fc",
+                        "surface-container-low": "#f4f3f6",
+                        "on-primary": "#ffffff",
+                        "inverse-surface": "#2f3033",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-container": "#8090a8",
+                        "on-secondary": "#ffffff",
+                        "tertiary": "#031427",
+                        "on-error-container": "#93000a",
+                        "background": "#faf9fc",
+                        "outline": "#74777e",
+                        "on-tertiary-fixed-variant": "#38485d",
+                        "primary-fixed-dim": "#aec8ee",
+                        "surface-variant": "#e3e2e5",
+                        "surface-container-high": "#e9e8eb"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "container-padding": "2rem",
+                        "stack-sm": "0.5rem",
+                        "sidebar-width": "260px",
+                        "grid-gutter": "1.5rem",
+                        "stack-md": "1rem",
+                        "stack-lg": "1.5rem"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "h3": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "h2": ["Inter"],
+                        "stats-number": ["Inter"],
+                        "label-md": ["Inter"],
+                        "h1": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                        "h3": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "h2": ["20px", {"lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "stats-number": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "h1": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background font-body-md text-on-background selection:bg-secondary-container selection:text-on-secondary-container">
+<!-- SideNavBar Shell -->
+<aside class="fixed left-0 top-0 h-full w-[260px] bg-primary-container flex flex-col py-6 border-r border-outline-variant transition-colors duration-200 ease-in-out">
+<!-- Brand Header -->
+<div class="px-6 mb-8">
+<h2 class="font-h2 text-h2 font-bold text-on-primary">Perpustakaan FST</h2>
+<p class="font-label-md text-label-md text-on-primary-container tracking-wider">Admin Console</p>
+</div>
+<!-- Navigation Links -->
+<nav class="flex-1 px-4 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-on-primary-container font-medium hover:bg-primary hover:text-on-primary-fixed transition-colors duration-200 ease-in-out"
+   href="adminberanda.html">
+    <span class="material-symbols-outlined">dashboard</span>
+    <span class="font-label-md text-label-md">Beranda</span>
+</a>
+
+<!-- Katalog -->
+<a class="flex items-center gap-3 px-4 py-3 text-on-primary-container font-medium hover:bg-primary hover:text-on-primary-fixed transition-colors duration-200 ease-in-out"
+   href="adminkatalog.html">
+    <span class="material-symbols-outlined">menu_book</span>
+    <span class="font-label-md text-label-md">Katalog</span>
+</a>
+
+<!-- Sirkulasi -->
+<a class="flex items-center gap-3 px-4 py-3 text-on-primary font-bold border-l-4 border-secondary-container bg-primary-container transition-colors duration-200 ease-in-out"
+   href="adminsirkulasi.html">
+    <span class="material-symbols-outlined">autorenew</span>
+    <span class="font-label-md text-label-md">Sirkulasi</span>
+</a>
+
+<!-- Manajemen Anggota -->
+<a class="flex items-center gap-3 px-4 py-3 text-on-primary-container font-medium hover:bg-primary hover:text-on-primary-fixed transition-colors duration-200 ease-in-out"
+   href="adminmanajemen.html">
+    <span class="material-symbols-outlined">group</span>
+    <span class="font-label-md text-label-md">Manajemen Anggota</span>
+</a>
+
+<!-- Laporan -->
+<a class="flex items-center gap-3 px-4 py-3 text-on-primary-container font-medium hover:bg-primary hover:text-on-primary-fixed transition-colors duration-200 ease-in-out"
+   href="adminlaporan.html">
+    <span class="material-symbols-outlined">assessment</span>
+    <span class="font-label-md text-label-md">Laporan</span>
+</a>
+</nav>
+<!-- Footer Links -->
+<div class="px-4 mt-auto space-y-1 border-t border-on-primary-container/20 pt-6">
+<a class="flex items-center gap-3 px-4 py-3 text-on-primary-container font-medium hover:bg-primary hover:text-on-primary-fixed rounded-lg transition-all group" href="#">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+<span class="font-label-md text-label-md">Profil Pustakawan</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-primary-container font-medium hover:bg-primary hover:text-on-primary-fixed rounded-lg transition-all group" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-label-md text-label-md">Keluar</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Shell -->
+<main class="ml-[260px] min-h-screen">
+<!-- TopAppBar -->
+<header class="fixed top-0 right-0 w-[calc(100%-260px)] h-16 bg-surface flex justify-between items-center px-container-padding border-b border-outline-variant z-50">
+<div class="flex items-center gap-4 flex-1 max-w-md">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full bg-surface-container-low border-none rounded-full pl-10 pr-4 py-2 text-body-md focus:ring-2 focus:ring-secondary" placeholder="Cari sirkulasi..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 flex items-center justify-center text-on-surface-variant hover:text-secondary-container transition-colors scale-95 active:opacity-80">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center text-on-surface-variant hover:text-secondary-container transition-colors scale-95 active:opacity-80">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<div class="w-px h-8 bg-outline-variant mx-2"></div>
+<div class="flex items-center gap-3">
+<div class="text-right">
+<p class="font-label-md text-label-md font-bold text-on-surface">Admin Perpus</p>
+<p class="text-[10px] text-on-surface-variant">FST LIBRARIAN</p>
+</div>
+<img class="w-10 h-10 rounded-full border border-outline-variant object-cover" data-alt="Professional headshot of a librarian in a clean, modern office environment, wearing a blue university uniform. High-key professional photography with soft lighting and a blurred library background featuring books and modern furniture, emphasizing corporate efficiency and intellectual authority." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBtW9wn7DzQ_FZ30mHG88KJRRt2vqo8-Fv-QU8KEUoYCO0FzaEff9OFGWA6TMVVQRdueG-UNcBGo--D-OMbV_QpRENXXxj-rsbXQW--ivFeR5x4sB2vc8Sc0MHrjGoTbAxXGvdgL0TSD8H2ZFtMQEU0TKhFD_1PPZdVBCSBMQrLUZJJ4WViIdWco9VSpIaVZ7eiDk9t3iYruGEorXuBfHFmQ_lb7Rwuye5Tq8qfWfRMchiriSXnSxg6"/>
+</div>
+</div>
+</header>
+<!-- Canvas Body -->
+<div class="pt-24 pb-12 px-container-padding max-w-[1440px] mx-auto">
+<div class="mb-8">
+<h1 class="font-h1 text-h1 text-primary mb-1">Proses Sirkulasi Otomatis</h1>
+<p class="text-on-surface-variant font-body-md">Lakukan pemindaian atau input manual untuk memulai proses peminjaman/pengembalian.</p>
+</div>
+<!-- Main Layout: 12-column grid -->
+<div class="grid grid-cols-12 gap-grid-gutter">
+<!-- Left Column: Input & Verification (Col 4) -->
+<div class="col-span-12 lg:col-span-4 space-y-6">
+<!-- Scanner Container -->
+<div class="bg-white border border-outline-variant rounded-xl p-4 shadow-sm">
+<div class="flex items-center justify-between mb-4">
+<h3 class="font-h3 text-h3">Input Sirkulasi</h3>
+<span class="px-2 py-0.5 bg-secondary-fixed text-on-secondary-fixed text-[10px] font-bold rounded uppercase">Auto-Scan</span>
+</div>
+<!-- Placeholder Camera Container -->
+<div class="relative aspect-square w-full rounded-lg bg-surface-container-highest overflow-hidden border-2 border-dashed border-outline flex flex-col items-center justify-center group cursor-pointer hover:bg-surface-container transition-colors">
+<div class="absolute inset-0 z-0">
+<img class="w-full h-full object-cover opacity-60" data-alt="A focused close-up of a digital camera viewport scanning a QR code on a library card. The background is slightly blurred showing rows of academic books in a clean, brightly lit modern faculty library. The composition is geometric and crisp, with a subtle blue digital overlay indicating an active scan area." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBvYGDTkmLdxPDuFPj1kcsiccrTach_fcZLxKpxTxAOfaVlc0SYVbY1PME2HW_QZIAzv8SCiMYNMj01DGf3x_1oURYxE0HmYYUbUQOjR3WfHudEjRRnLBKlitsJ7_izt4oK3W_hmdjdxpAh7Q2dc-EYgJBjMSu6qNbypBwl3r09uN_y6BsaP2yDeUAiDA-xffyVUouT7FMxLUm_0omUhfJcFP_wodN8eY14AruXQxZ2yd91q0sWlpA"/>
+</div>
+<div class="relative z-10 flex flex-col items-center gap-2 p-6 text-center">
+<div class="w-16 h-16 rounded-full bg-white/80 flex items-center justify-center text-primary-container shadow-lg mb-2">
+<span class="material-symbols-outlined text-4xl" data-icon="qr_code_scanner">qr_code_scanner</span>
+</div>
+<p class="font-h3 text-primary-container">Scan Member QR</p>
+<p class="text-body-sm text-on-surface-variant max-w-[200px]">Arahkan QR Code ke area kamera untuk verifikasi otomatis</p>
+</div>
+<!-- Scanner Effect Animation -->
+<div class="absolute top-0 left-0 w-full h-1 bg-secondary-container shadow-[0_0_15px_rgba(147,189,255,0.8)] animate-bounce opacity-50"></div>
+</div>
+<div class="mt-6">
+<label class="block font-label-md text-label-md text-on-surface-variant mb-2">Masukkan Nomor Booking / ID Member</label>
+<div class="flex gap-2">
+<input class="flex-1 border border-outline rounded-lg px-4 py-2 text-body-md focus:ring-2 focus:ring-primary focus:border-transparent outline-none" placeholder="BKG-2023-XXXX" type="text"/>
+<button class="bg-primary-container text-on-primary px-4 py-2 rounded-lg font-bold text-label-md hover:bg-primary transition-all">CEK</button>
+</div>
+</div>
+</div>
+<!-- Member Verification Card (Visible when ID matched) -->
+<div class="bg-white border border-outline-variant rounded-xl p-6 shadow-sm border-l-4 border-l-secondary-container">
+<div class="flex items-center gap-4 mb-6">
+<img class="w-16 h-16 rounded-full border-2 border-surface-container-highest" data-alt="Portrait of a young adult male student in a campus setting, wearing a simple casual sweater. He has a friendly and academic appearance. The lighting is natural and bright, conveying a trustworthy and professional academic persona. High-quality digital photography with a soft depth of field." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCnWaK3YAuLypxLmv4axmy9LyajD9VTE8nhNAXNzW8JtfRUPkPnbhdrgpDlGUhzL_EllXoxacI-DRrS_R7xaZgmGubXVpWlMLWl7J_pwOTAKC46QebkoGpWpMd9e086Xf4Eclw58u18prbjNtxdfdoi75EUO9hP6uxwRBzVX6RrgMO6XKJZWoNlvGSHxxbGXOVGLZuz91HKoEzvufIII99WBeXwaRC0IDxuyaWkFFRpqroOehnp0-Mf"/>
+<div>
+<h3 class="font-h3 text-h3 text-primary">Aditya Rahman</h3>
+<p class="text-body-sm text-on-surface-variant">ID: 21080112345</p>
+<span class="inline-block mt-1 px-2 py-0.5 bg-on-secondary-fixed text-white text-[10px] font-bold rounded">MAHASISWA S1</span>
+</div>
+</div>
+<div class="space-y-4">
+<div class="flex justify-between items-center py-2 border-b border-outline-variant/30">
+<span class="text-body-sm text-on-surface-variant">Limit Peminjaman</span>
+<span class="font-bold text-body-md">3 / 5 Buku</span>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-outline-variant/30">
+<span class="text-body-sm text-on-surface-variant">Status Akun</span>
+<span class="px-2 py-0.5 bg-green-100 text-green-700 text-[10px] font-bold rounded">AKTIF</span>
+</div>
+<div class="flex justify-between items-center py-2">
+<span class="text-body-sm text-on-surface-variant">Denda Berjalan</span>
+<span class="font-bold text-body-md text-error">Rp 0,-</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Process Workflow (Col 8) -->
+<div class="col-span-12 lg:col-span-8 space-y-6">
+<!-- Main Workflow Tabs -->
+<div class="bg-white border border-outline-variant rounded-xl shadow-sm flex flex-col h-full">
+<div class="flex border-b border-outline-variant">
+<button class="flex-1 py-4 text-center font-bold text-secondary border-b-2 border-secondary transition-all" id="tab-pinjam" onclick="switchTab('pinjam')">
+                                PROSES PINJAM
+                            </button>
+<button class="flex-1 py-4 text-center font-medium text-on-surface-variant hover:bg-surface-container-low transition-all" id="tab-kembali" onclick="switchTab('kembali')">
+                                PROSES KEMBALI
+                            </button>
+</div>
+<!-- Tab Content: Peminjaman -->
+<div class="p-6" id="content-pinjam">
+<div class="flex items-center justify-between mb-6">
+<h4 class="font-h3 text-h3">Item yang Akan Dipinjam</h4>
+<button class="flex items-center gap-2 px-3 py-1.5 border border-secondary text-secondary rounded-lg font-bold text-label-md hover:bg-secondary-fixed transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+                                    TAMBAH BUKU
+                                </button>
+</div>
+<div class="space-y-3">
+<!-- Book Item -->
+<div class="flex items-center gap-4 p-4 border border-outline-variant rounded-lg bg-surface-container-lowest">
+<div class="w-12 h-16 bg-surface-container-highest rounded border border-outline-variant overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Book cover for 'Modern Artificial Intelligence'. High-density academic design with minimalist vector graphics in shades of blue and silver. Professional corporate look suitable for a university library setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDP5CYkJ5lEILD8KaT7--5YAl5xr8MFjXy53ivXUY0lYPxRHCoSoGoYTL_21kPmstUUtdJ1hMhFoyJx6TuVRqLfiTB-LsADolJnS5liLw2VsCdAtGunBEzoEzDK67k8ovpXJv96NL6_Rpu8pj2uXVcYWSRWgTpP4tkeg2LATwycVim_upgATO6-MzoQRgBlMJNKCEoh_LBcCooDS7C7T2Lp5gU2hTG2mgO8-ct5x4W5snTIMg0ly6gC"/>
+</div>
+<div class="flex-1">
+<h5 class="font-bold text-body-md text-primary">Modern Artificial Intelligence</h5>
+<p class="text-body-sm text-on-surface-variant">ISBN: 978-602-1234-56-7</p>
+</div>
+<div class="text-right">
+<p class="text-[10px] text-on-surface-variant uppercase font-bold">Jatuh Tempo</p>
+<p class="text-body-sm font-medium">14 Okt 2023</p>
+</div>
+<button class="p-2 text-error hover:bg-error-container rounded-lg transition-colors">
+<span class="material-symbols-outlined" data-icon="delete">delete</span>
+</button>
+</div>
+<!-- Another Book Item -->
+<div class="flex items-center gap-4 p-4 border border-outline-variant rounded-lg bg-surface-container-lowest">
+<div class="w-12 h-16 bg-surface-container-highest rounded border border-outline-variant overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Book cover for 'Data Science with Python'. Clean typography and professional branding. Vibrant accents on a neutral background, tailored for technical academic publications." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBEQvJmPOpG-7CcTF5l33_52ea3bfoe7qdHKP-_wC7yZzt15Pnmq0P14gnWlFpeN1flLZJDTyj8XnKn5YnuPiASx9bUvrIzWexIMy5yPypUktao8c32ZY3v3A5PdI9omrcIQys2_G2Z5KYZ28UIZoqd6qMfJlAvl_f7cCHhlQY6_H1ilT4cv2Vx9meC6bIdOBSyoIEAMSar9VDu3XBU0ylP5rWo3VJrsdHP8roTX0V4_QAxcHJMCX64"/>
+</div>
+<div class="flex-1">
+<h5 class="font-bold text-body-md text-primary">Data Science with Python</h5>
+<p class="text-body-sm text-on-surface-variant">ISBN: 978-602-9876-54-3</p>
+</div>
+<div class="text-right">
+<p class="text-[10px] text-on-surface-variant uppercase font-bold">Jatuh Tempo</p>
+<p class="text-body-sm font-medium">14 Okt 2023</p>
+</div>
+<button class="p-2 text-error hover:bg-error-container rounded-lg transition-colors">
+<span class="material-symbols-outlined" data-icon="delete">delete</span>
+</button>
+</div>
+</div>
+<div class="mt-8 p-6 bg-surface-container-low rounded-xl">
+<div class="flex items-center justify-between mb-4">
+<span class="text-on-surface-variant">Total Buku</span>
+<span class="font-bold text-h3">2 Items</span>
+</div>
+<button class="w-full bg-primary-container text-on-primary py-3 rounded-lg font-bold text-body-md hover:bg-primary shadow-sm transition-all transform active:scale-95">
+                                    KONFIRMASI PEMINJAMAN
+                                </button>
+</div>
+</div>
+<!-- Tab Content: Pengembalian (Hidden by default) -->
+<div class="hidden p-6" id="content-kembali">
+<div class="flex items-center justify-between mb-6">
+<h4 class="font-h3 text-h3">Proses Pengembalian</h4>
+<span class="px-3 py-1 bg-secondary-fixed text-on-secondary-fixed text-xs font-bold rounded">2 Buku Terdeteksi</span>
+</div>
+<!-- Penalty Row Integration (Example state: Late) -->
+<div class="mb-6 p-4 bg-error-container border border-error/20 rounded-lg flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-error flex items-center justify-center text-white">
+<span class="material-symbols-outlined" data-icon="warning" style="font-variation-settings: 'FILL' 1;">warning</span>
+</div>
+<div>
+<p class="font-bold text-on-error-container">Terlambat 3 Hari</p>
+<p class="text-body-sm text-on-error-container/80">Denda Akumulasi: <span class="font-bold">Rp 15.000,-</span></p>
+</div>
+</div>
+<button class="px-4 py-2 bg-error text-white font-bold text-label-md rounded-lg hover:bg-primary transition-all shadow-sm">
+                                    VERIFIKASI PEMBAYARAN
+                                </button>
+</div>
+<div class="space-y-3">
+<div class="flex items-center gap-4 p-4 border border-outline-variant rounded-lg bg-surface-container-lowest opacity-80">
+<div class="w-12 h-16 bg-surface-container-highest rounded border border-outline-variant overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Academic book cover showing structural engineering diagrams. Muted grey and professional blue color scheme. Corporate and institutional visual style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJvm0rh1r2dphjynnCb8r7n_D6fPMXwycTUUuKUaWAuqajPPj2u25e4tvce4yovW9V2wsp0HB2GKjOvzcvx2F5-FvsUsSBMheIzOaGIQSn4z8DPW7Tj31U4seLg6kQhfaERczYJvts40NBBdm80QgomR3btvrklAduxuW7aJzuCFtfadLv6g13aWuzvVknGj-KH-Dl5dseekGUHcqwydqcObStMfjsWlLBogH2tz2_nWkwv4_DaqRy"/>
+</div>
+<div class="flex-1">
+<h5 class="font-bold text-body-md text-primary">Struktur Beton Bertulang</h5>
+<p class="text-body-sm text-on-surface-variant">Kembali tepat waktu: 10 Okt 2023</p>
+</div>
+<span class="material-symbols-outlined text-green-600" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="flex items-center gap-4 p-4 border-2 border-error/30 rounded-lg bg-error-container/10">
+<div class="w-12 h-16 bg-surface-container-highest rounded border border-outline-variant overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Advanced mathematics textbook cover with complex geometric equations. Minimalist, high-contrast black and white design with orange accents. Academic institutional aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-Dt4VHUbzYtjxY20ajCh4vCg_zFzGMmOG19rcfzNqteqxRmjo94G4-B-UfBl1HozVz5Ug_56ZSg4s66obinyDriHoYVy6IM7ablKBWsCXzqz_7OgZsnq3kpCrSjY1_AtkThi41lDAOfXwmOnp1SXOzY9U6xokJm4wRB0IgWo7R5aEYm2ZYuHGRvTQWPrdNTT-3Qb-dI8LkrXnpLJekXVT50fOP5hwwfNSTs3bJ-aDaMsik2cY2uLF"/>
+</div>
+<div class="flex-1">
+<h5 class="font-bold text-body-md text-primary">Kalkulus Lanjut II</h5>
+<p class="text-body-sm text-error font-medium">Jatuh Tempo: 07 Okt 2023 (Telat)</p>
+</div>
+<div class="flex flex-col items-end">
+<span class="text-body-sm font-bold text-error">Rp 15.000</span>
+<span class="text-[10px] text-on-surface-variant">DENDA</span>
+</div>
+</div>
+</div>
+<div class="mt-8">
+<button class="w-full bg-secondary text-white py-3 rounded-lg font-bold text-body-md hover:bg-on-secondary-container shadow-sm transition-all transform active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed">
+                                    SELESAIKAN PENGEMBALIAN
+                                </button>
+<p class="text-center mt-3 text-body-sm text-on-surface-variant italic">Kunci tombol akan terbuka setelah denda diverifikasi</p>
+</div>
+</div>
+</div>
+<!-- Statistics Summary Bar (Bento style) -->
+<div class="grid grid-cols-3 gap-4">
+<div class="bg-white border border-outline-variant p-4 rounded-xl shadow-sm">
+<p class="text-body-sm text-on-surface-variant mb-1">Total Peminjaman Hari Ini</p>
+<p class="font-stats-number text-stats-number text-primary">42</p>
+</div>
+<div class="bg-white border border-outline-variant p-4 rounded-xl shadow-sm">
+<p class="text-body-sm text-on-surface-variant mb-1">Buku Kembali</p>
+<p class="font-stats-number text-stats-number text-secondary">28</p>
+</div>
+<div class="bg-white border border-outline-variant p-4 rounded-xl shadow-sm">
+<p class="text-body-sm text-on-surface-variant mb-1">Denda Terkumpul</p>
+<p class="font-stats-number text-stats-number text-error">Rp 125k</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<script>
+        function switchTab(type) {
+            const btnPinjam = document.getElementById('tab-pinjam');
+            const btnKembali = document.getElementById('tab-kembali');
+            const contentPinjam = document.getElementById('content-pinjam');
+            const contentKembali = document.getElementById('content-kembali');
+
+            if (type === 'pinjam') {
+                btnPinjam.className = "flex-1 py-4 text-center font-bold text-secondary border-b-2 border-secondary transition-all";
+                btnKembali.className = "flex-1 py-4 text-center font-medium text-on-surface-variant hover:bg-surface-container-low transition-all";
+                contentPinjam.classList.remove('hidden');
+                contentKembali.classList.add('hidden');
+            } else {
+                btnKembali.className = "flex-1 py-4 text-center font-bold text-secondary border-b-2 border-secondary transition-all";
+                btnPinjam.className = "flex-1 py-4 text-center font-medium text-on-surface-variant hover:bg-surface-container-low transition-all";
+                contentKembali.classList.remove('hidden');
+                contentPinjam.classList.add('hidden');
+            }
+        }
+
+        // Simple interactive micro-interaction for buttons
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                const ripple = document.createElement('div');
+                ripple.classList.add('ripple');
+                this.appendChild(ripple);
+                setTimeout(() => ripple.remove(), 600);
+            });
+        });
+    </script>
+</body></html>

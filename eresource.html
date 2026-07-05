@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>E-Resource | Fakultas Sains dan Teknologi</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "nav-navy": "#0a2540",
+                        "secondary-fixed": "#d8e2ff",
+                        "inverse-primary": "#bec6e0",
+                        "inverse-on-surface": "#eff1f3",
+                        "surface-container-highest": "#e0e3e5",
+                        "secondary-fixed-dim": "#adc6ff",
+                        "background": "#f7f9fb",
+                        "surface": "#f7f9fb",
+                        "inverse-surface": "#2d3133",
+                        "surface-bright": "#f7f9fb",
+                        "primary": "#000000",
+                        "on-error-container": "#93000a",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "surface-tint": "#565e74",
+                        "on-secondary-container": "#fefcff",
+                        "surface-dim": "#d8dadc",
+                        "primary-fixed": "#dae2fd",
+                        "on-tertiary-container": "#75859d",
+                        "on-background": "#191c1e",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "surface-container-high": "#e6e8ea",
+                        "on-surface": "#191c1e",
+                        "error": "#ba1a1a",
+                        "outline": "#76777d",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed-dim": "#bec6e0",
+                        "on-surface-variant": "#45464d",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed": "#d3e4fe",
+                        "on-tertiary-fixed": "#0b1c30",
+                        "on-primary": "#ffffff",
+                        "surface-variant": "#e0e3e5",
+                        "on-primary-container": "#7c839b",
+                        "tertiary": "#000000",
+                        "surface-container": "#eceef0",
+                        "outline-variant": "#c6c6cd",
+                        "tertiary-container": "#0b1c30",
+                        "on-secondary-fixed-variant": "#004395",
+                        "primary-container": "#131b2e",
+                        "error-container": "#ffdad6",
+                        "secondary-container": "#2170e4",
+                        "secondary": "#0058be",
+                        "on-primary-fixed": "#131b2e",
+                        "on-tertiary-fixed-variant": "#38485d",
+                        "surface-container-low": "#f2f4f6",
+                        "tertiary-fixed-dim": "#b7c8e1",
+                        "on-secondary-fixed": "#001a42"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "lg": "24px",
+                        "md": "16px",
+                        "xl": "32px",
+                        "unit": "4px",
+                        "xxl": "48px",
+                        "margin-mobile": "16px",
+                        "container-max": "1280px",
+                        "xs": "4px",
+                        "sm": "8px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "headline-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #F8FAFC;
+            color: #191C1E;
+            font-family: 'Inter', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .resource-card {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .resource-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(15, 23, 42, 0.05);
+        }
+    </style>
+</head>
+<body class="bg-surface">
+<!-- TopNavBar -->
+<!-- TopNavBar -->
+<header class="bg-[#0A2947] border-b border-outline-variant dark:border-outline docked full-width top-0 z-50 sticky">
+  <div class="flex justify-between items-center px-6 py-md w-full">
+    
+    <div class="flex items-center gap-xl">
+      <div class="flex items-center gap-3 cursor-pointer transition-opacity active:opacity-70 mr-4">
+          <img src="logo-fst.png" class="h-14 w-auto object-contain">
+          <span class="text-headline-md font-headline-md font-bold text-white tracking-tight whitespace-nowrap">
+              Perpustakaan FST
+          </span>
+      </div>
+      
+      <div class="hidden md:flex items-center gap-lg">
+          <a href="berandapage.html" class="text-white hover:text-[#adc6ff] border-b-2 border-transparent hover:border-[#adc6ff] pb-1 font-medium transition-all duration-300">Beranda</a>
+          <a href="katalog.html" class="text-white hover:text-[#adc6ff] border-b-2 border-transparent hover:border-[#adc6ff] pb-1 font-medium transition-all duration-300">Katalog</a>
+          <a href="eresource.html" class="text-[#adc6ff] border-b-2 border-[#adc6ff] pb-1 font-bold transition-all duration-300">E-Resource</a>
+          <a href="panduan.html" class="text-white hover:text-[#adc6ff] border-b-2 border-transparent hover:border-[#adc6ff] pb-1 font-medium transition-all duration-300">Panduan</a>
+          
+          <div class="relative group">
+              <button class="text-white hover:text-[#adc6ff] border-b-2 border-transparent hover:border-[#adc6ff] pb-1 font-medium transition-all duration-300">Layanan ▾</button>
+              <div class="absolute left-0 mt-2 hidden group-hover:block bg-white rounded-xl shadow-xl border border-gray-200 overflow-hidden min-w-[220px] z-50">
+                  <a href="peminjaman.html" class="block px-4 py-3 hover:bg-blue-50 transition text-black">Peminjaman</a>
+                  <a href="riwayat-peminjaman.html" class="block px-4 py-3 hover:bg-blue-50 transition text-black">Riwayat Peminjaman</a>
+              </div>
+          </div>
+      </div>
+    </div> 
+
+    <div class="flex items-center gap-lg">
+        <button class="relative p-sm hover:bg-white/10 rounded-lg transition-all duration-200 active:scale-95">
+          <span class="material-symbols-outlined text-white" data-icon="notifications">notifications</span>
+          <span class="absolute top-1.5 right-1.5 w-2 h-2 bg-error rounded-full ring-2 ring-[#0A2947]"></span>
+        </button>
+        <div class="w-10 h-10 rounded-full overflow-hidden border border-outline-variant cursor-pointer active:scale-95 transition-transform">
+          <img alt="Profile Picture" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCLjZWO16wC4NMqNWvNYbaPfsN2s9zARDaTdjHFznJG-1Mx-9LWbFBNyAiJ6owYLV4DMqFHqpG79V2nX8d1fEmJOmHRbyMVIc5U467AAb14wimT-hd9XKlMwBtD2OpZJDLnLJO82bo7bEVGzHh62zDe1Gp2GBsfzcrrX5NQw6F09ukfQKotiEC7AZ-e8qDFVtvvhHxJVixqrI-oe-Qf3fkm6XFCAn4qFAOsSpqwxVHMNOityQtoQj79"/>
+        </div>
+    </div>
+  </div>
+</header>
+<main class="pt-6 pb-xxl px-margin-mobile md:px-lg max-w-container-max mx-auto space-y-xxl">
+<!-- Page Header -->
+<div class="mb-xl">
+<h1 class="text-headline-lg font-headline-lg text-primary mb-sm">E-Resource Center</h1>
+<p class="text-body-md font-body-md text-on-surface-variant max-w-2xl">Akses koleksi digital eksklusif Fakultas Sains dan Teknologi, mulai dari jurnal ilmiah terindeks global hingga buku teks akademik digital terbaru.</p>
+</div>
+<!-- Role Selector (Segmented Role Selector) -->
+<div class="mb-xl flex justify-start">
+<div class="inline-flex p-xs bg-surface-container rounded-lg">
+<button class="px-xl py-sm rounded-md bg-white text-primary font-label-md text-label-md shadow-sm transition-all duration-200">Mahasiswa</button>
+<button class="px-xl py-sm rounded-md text-on-surface-variant font-label-md text-label-md hover:text-primary transition-all">Dosen</button>
+<button class="px-xl py-sm rounded-md text-on-surface-variant font-label-md text-label-md hover:text-primary transition-all">Tamu</button>
+</div>
+</div>
+<!-- Main Content Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-xl">
+<!-- Section 1: Jurnal Ilmiah & Riset -->
+<section>
+<div class="flex items-center justify-between mb-lg">
+<h2 class="text-headline-md font-headline-md text-primary flex items-center gap-sm">
+<span class="material-symbols-outlined text-secondary">menu_book</span>
+                    Jurnal Ilmiah &amp; Riset
+                </h2>
+<a class="text-secondary text-label-md font-label-md hover:underline" href="#">Lihat Semua</a>
+</div>
+<div class="space-y-md">
+<!-- Journal Item 1 -->
+<div class="resource-card bg-white border border-outline-variant p-md rounded-lg flex items-start gap-md">
+<div class="w-16 h-20 bg-surface-container flex-shrink-0 rounded overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="IEEE Xplore Digital Library cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAqlvA4XV7WoV-K5KIz-zHHe0r7fXObt84uTdq6ssEH6cEn4ojZ7CRBSAhQh70cBZ1WBHGf_-6JzAFhpNCrpcOccSwpATJxXjfS1JCWS_LJk_VqdG2DfvlVAhR_jT573tbwOpL80e2tbJpxT6VPFxspvy6WLntEA0RYSp3fFFDBvSlWj1gEn4KF5vQn56ubs4xS3tjWoqEdgdjs0-UG5pMlKXcrSP-3FxAEHuDoZtVksAE3ZHKhS7ym"/>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-start">
+<h3 class="text-label-md font-bold text-primary">IEEE Xplore Digital Library</h3>
+<span class="bg-green-100 text-green-700 text-[10px] font-bold px-sm py-[2px] rounded uppercase">Terverifikasi</span>
+</div>
+<p class="text-label-sm font-label-sm text-on-surface-variant mt-1">Akses ke literatur teknis berkualitas tinggi di bidang teknik elektro dan ilmu komputer.</p>
+<div class="mt-md flex items-center gap-md">
+<button class="bg-primary text-white px-md py-sm rounded text-label-sm font-bold flex items-center gap-xs hover:bg-opacity-90 transition-all">
+<span class="material-symbols-outlined text-[16px]">download</span>
+                                Unduh PDF
+                            </button>
+<button class="text-secondary text-label-sm font-bold hover:underline">Detail Jurnal</button>
+</div>
+</div>
+</div>
+<!-- Journal Item 2 -->
+<div class="resource-card bg-white border border-outline-variant p-md rounded-lg flex items-start gap-md">
+<div class="w-16 h-20 bg-surface-container flex-shrink-0 rounded overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="ScienceDirect cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAUfq6EZXZhdZ95ri9Do4wGe0FIO4DhLhyZn1Ga2StDsD38BnX83dhf78MSTggl7gFXVAJjssxRgwZDUAETfZJBWVd7fhdo0j60jRaj2K_02JXdg2DTZH_JMD0Etq81Jpn0PeSOaOxF7gG4hYfqfo156tMxfLczLcIuDkcITbnF37pKTSz8CEIpp4hU92zK60DpfmFwXEqL3G_RRMvCqSn0MrO0L1hMvSYEuM6Iqi7QuUJvsAGZeqRV"/>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-start">
+<h3 class="text-label-md font-bold text-primary">ScienceDirect (Elsevier)</h3>
+<span class="bg-green-100 text-green-700 text-[10px] font-bold px-sm py-[2px] rounded uppercase">Terverifikasi</span>
+</div>
+<p class="text-label-sm font-label-sm text-on-surface-variant mt-1">Platform terkemuka untuk literatur peer-reviewed yang mencakup berbagai disiplin ilmu sains.</p>
+<div class="mt-md flex items-center gap-md">
+<button class="bg-primary text-white px-md py-sm rounded text-label-sm font-bold flex items-center gap-xs hover:bg-opacity-90 transition-all">
+<span class="material-symbols-outlined text-[16px]">download</span>
+                                Unduh PDF
+                            </button>
+<button class="text-secondary text-label-sm font-bold hover:underline">Detail Jurnal</button>
+</div>
+</div>
+</div>
+<!-- Journal Item 3 -->
+<div class="resource-card bg-white border border-outline-variant p-md rounded-lg flex items-start gap-md">
+<div class="w-16 h-20 bg-surface-container flex-shrink-0 rounded overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Nature Research cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWiXxpf_bJWE9vwMzC4POPrNjYTif-kf8Jm2-_NFt9hQrNV7oGIik0XL7jjHczmh0V-RK0jtBVveEX4eAtVhdYpU-LHYBLgf6xlEBBsHH_M5ir5sr4LWgdGwt9DMARhprOpGWtmP0UpY5QyWPkBWgXBbrqfi9MS93mZL_w4ZS0v7Gxhb7aC4SWl_HSbGVQDAQFSgX13XAgIuUUFcY1mv3gjZ46feYHABQJ5n7fDONlbqVtVrfyU4v3"/>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-start">
+<h3 class="text-label-md font-bold text-primary">Nature Research</h3>
+<span class="bg-green-100 text-green-700 text-[10px] font-bold px-sm py-[2px] rounded uppercase">Terverifikasi</span>
+</div>
+<p class="text-label-sm font-label-sm text-on-surface-variant mt-1">Akses ke penemuan ilmiah paling inovatif di dunia dalam bidang biologi dan fisika.</p>
+<div class="mt-md flex items-center gap-md">
+<button class="bg-primary text-white px-md py-sm rounded text-label-sm font-bold flex items-center gap-xs hover:bg-opacity-90 transition-all">
+<span class="material-symbols-outlined text-[16px]">download</span>
+                                Unduh PDF
+                            </button>
+<button class="text-secondary text-label-sm font-bold hover:underline">Detail Jurnal</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 2: E-Book Akademik -->
+<section>
+<div class="flex items-center justify-between mb-lg">
+<h2 class="text-headline-md font-headline-md text-primary flex items-center gap-sm">
+<span class="material-symbols-outlined text-secondary">library_books</span>
+                    E-Book Akademik
+                </h2>
+<a class="text-secondary text-label-md font-label-md hover:underline" href="#">Katalog Lengkap</a>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+<!-- E-Book Card 1 -->
+<div class="resource-card bg-white border border-outline-variant rounded-lg overflow-hidden flex flex-col">
+<div class="h-48 bg-surface-container relative">
+<img class="w-full h-full object-cover" data-alt="Quantum Mechanics cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzZ5wH1tc78FnlzBK5TJrvEA8M8dAWTT0EpUfAsZTjfb5thDtfXBPR946mCfJTqr1jSkSRoFvPu_7teNjtXRIJmhJqs0CAZ-i40iF1_weEKc0PiBo-AXyX5yqrsJduX1_D7hadbBgaMlaEySb9ARR2zBDc6rtY68qab87J2bbP6UFSJmW3E8pSpIHy4pc-ijbcjmdciIt4KMK4euRsq455vT865rR8aLFhjDdPD7q_2mMmV9v_fAgc"/>
+<div class="absolute top-sm right-sm">
+<span class="bg-secondary text-white text-[10px] font-bold px-sm py-[2px] rounded">NEW</span>
+</div>
+</div>
+<div class="p-md flex flex-col flex-grow">
+<h3 class="text-label-md font-bold text-primary mb-xs">Quantum Mechanics</h3>
+<p class="text-[12px] text-on-surface-variant mb-md">David J. Griffiths • 2023</p>
+<div class="mt-auto">
+<a class="block w-full text-center bg-surface-container border border-outline-variant py-sm rounded text-label-sm font-bold text-primary hover:bg-surface-variant transition-all" href="#">
+                                Online Reader
+                            </a>
+</div>
+</div>
+</div>
+<!-- E-Book Card 2 -->
+<div class="resource-card bg-white border border-outline-variant rounded-lg overflow-hidden flex flex-col">
+<div class="h-48 bg-surface-container relative">
+<img class="w-full h-full object-cover" data-alt="Organic Chemistry cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvKrVmsotZ-FcMUYpsu8AI86wIih6xVofIjLfWBEyNlHGRMkn16RPRvTwsBV1jyGJtKnfY1jNr8cYqck3nxCin8KH4EiStehUdvJP0NOYSgfQIV9fpn2XtCpomUBPzwJgtD9eOTjTf11U-_hVOYZhfsDjS6sX6u_toZ9KjjPKHdLtwLHw63h4Mcsc7nADpQmFaJsuJX4TljZxLsD13rmreH6iVxTytKQqlUFbjTwZfKhTEigUR4LBu"/>
+</div>
+<div class="p-md flex flex-col flex-grow">
+<h3 class="text-label-md font-bold text-primary mb-xs">Organic Chemistry</h3>
+<p class="text-[12px] text-on-surface-variant mb-md">Jonathan Clayden • 2022</p>
+<div class="mt-auto">
+<a class="block w-full text-center bg-surface-container border border-outline-variant py-sm rounded text-label-sm font-bold text-primary hover:bg-surface-variant transition-all" href="#">
+                                Online Reader
+                            </a>
+</div>
+</div>
+</div>
+<!-- E-Book Card 3 -->
+<div class="resource-card bg-white border border-outline-variant rounded-lg overflow-hidden flex flex-col">
+<div class="h-48 bg-surface-container relative">
+<img class="w-full h-full object-cover" data-alt="Artificial Intelligence cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD6BP8jRXJH8S0e9PR3A47S3aBmVr_0jZXR6QoRTpafp9o8QGGK8eErdIi8C4jH-iNSJHKWHmULX5nehCA-9ZE2ut_ziXol51iAIDX7qJ0v6W0YaXvZiM7hIGBefIjR-8QK1gw98KBe05H1ZXzHcJt3Py5n4iAiO6WdN8eCeF9SHf4Pg6algLUYeaZbL-Slk7LsLLMwOth399L8e556NOvsBZQdyhPrI7u7IjRb_e-VOVz5wK_sRUSm"/>
+</div>
+<div class="p-md flex flex-col flex-grow">
+<h3 class="text-label-md font-bold text-primary mb-xs">Artificial Intelligence</h3>
+<p class="text-[12px] text-on-surface-variant mb-md">Stuart Russell • 2024</p>
+<div class="mt-auto">
+<a class="block w-full text-center bg-surface-container border border-outline-variant py-sm rounded text-label-sm font-bold text-primary hover:bg-surface-variant transition-all" href="#">
+                                Online Reader
+                            </a>
+</div>
+</div>
+</div>
+<!-- E-Book Card 4 -->
+<div class="resource-card bg-white border border-outline-variant rounded-lg overflow-hidden flex flex-col">
+<div class="h-48 bg-surface-container relative">
+<img class="w-full h-full object-cover" data-alt="Data Structures cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD1k7dXrnePLripfxlJmTBJBw-_3ID71c5j6_oC_w23OaZ5ZwLK6g0QKragGlg_8absoN1uXYotpmcemZLQU3ba4J4qyLOM6ydUKVCcf8G217Hck116cTdfyleuFqlriXd_YtTnuihvBZEmm2VjWa0HN6CcH-qUfv_akMPOuH1Gly-WOxjeUlcUeohCPF8WCjTML3IqjcQi2cDA3Ck9zc4GjubIvsp9mzbKibsXQiC9mvhFGjEh-5ge"/>
+</div>
+<div class="p-md flex flex-col flex-grow">
+<h3 class="text-label-md font-bold text-primary mb-xs">Data Structures</h3>
+<p class="text-[12px] text-on-surface-variant mb-md">Mark Allen Weiss • 2021</p>
+<div class="mt-auto">
+<a class="block w-full text-center bg-surface-container border border-outline-variant py-sm rounded text-label-sm font-bold text-primary hover:bg-surface-variant transition-all" href="#">
+                                Online Reader
+                            </a>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Search / Filter Help -->
+</main>
+<!--footer--->
+<footer class="bg-surface-container-low dark:bg-surface-container-lowest border-t border-outline-variant dark:border-outline">
+<div class="flex flex-col md:flex-row justify-between items-center px-lg py-xl w-full max-w-container-max mx-auto gap-md">
+<div class="font-label-sm text-label-sm text-on-surface-variant">
+                © 2024 Fakultas Sains dan Teknologi. Hak cipta dilindungi undang-undang.
+            </div>
+<div class="flex flex-wrap justify-center gap-lg">
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:underline hover:text-secondary transition-all" href="#">Kebijakan Privasi</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:underline hover:text-secondary transition-all" href="#">Ketentuan Layanan</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:underline hover:text-secondary transition-all" href="#">Dukungan Perpustakaan</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:underline hover:text-secondary transition-all" href="#">Status Sistem</a>
+</div>
+</div>
+</footer>
+<script>
+    // Micro-interaction for role selector
+    const buttons = document.querySelectorAll('.inline-flex button');
+    buttons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            buttons.forEach(b => {
+                b.classList.remove('bg-white', 'text-primary', 'shadow-sm');
+                b.classList.add('text-on-surface-variant');
+            });
+            btn.classList.add('bg-white', 'text-primary', 'shadow-sm');
+            btn.classList.remove('text-on-surface-variant');
+        });
+    });
+</script>
+</body></html>

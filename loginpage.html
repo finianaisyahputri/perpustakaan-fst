@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html class="light" lang="id">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Masuk | Sistem Terpadu Perpustakaan FST</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "surface-dim": "#d8dadc",
+                "on-tertiary": "#ffffff",
+                "on-primary-fixed-variant": "#3f465c",
+                "secondary-fixed": "#d8e2ff",
+                "tertiary-fixed-dim": "#b7c8e1",
+                "on-error-container": "#93000a",
+                "secondary-container": "#2170e4",
+                "on-primary-fixed": "#131b2e",
+                "on-background": "#191c1e",
+                "outline-variant": "#c6c6cd",
+                "surface-bright": "#f7f9fb",
+                "surface-container-lowest": "#ffffff",
+                "primary-fixed": "#dae2fd",
+                "surface-container-high": "#e6e8ea",
+                "inverse-surface": "#2d3133",
+                "tertiary-fixed": "#d3e4fe",
+                "error": "#ba1a1a",
+                "background": "#f7f9fb",
+                "surface-container-highest": "#e0e3e5",
+                "on-primary-container": "#7c839b",
+                "surface-variant": "#e0e3e5",
+                "on-tertiary-container": "#75859d",
+                "on-error": "#ffffff",
+                "on-primary": "#ffffff",
+                "surface-container-low": "#f2f4f6",
+                "surface-container": "#eceef0",
+                "inverse-primary": "#bec6e0",
+                "outline": "#76777d",
+                "on-secondary-fixed": "#001a42",
+                "primary-fixed-dim": "#bec6e0",
+                "secondary-fixed-dim": "#adc6ff",
+                "on-secondary-fixed-variant": "#004395",
+                "inverse-on-surface": "#eff1f3",
+                "tertiary": "#000000",
+                "primary": "#000000",
+                "tertiary-container": "#0b1c30",
+                "surface-tint": "#565e74",
+                "on-tertiary-fixed": "#0b1c30",
+                "on-surface-variant": "#45464d",
+                "error-container": "#ffdad6",
+                "surface": "#f7f9fb",
+                "on-secondary-container": "#fefcff",
+                "secondary": "#0058be",
+                "primary-container": "#131b2e",
+                "on-surface": "#191c1e",
+                "on-secondary": "#ffffff",
+                "on-tertiary-fixed-variant": "#38485d"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.125rem",
+                "lg": "0.25rem",
+                "xl": "0.5rem",
+                "full": "0.75rem"
+            },
+            "spacing": {
+                "gutter": "24px",
+                "margin-mobile": "16px",
+                "xxl": "48px",
+                "xs": "4px",
+                "unit": "4px",
+                "md": "16px",
+                "container-max": "1280px",
+                "xl": "32px",
+                "lg": "24px",
+                "sm": "8px"
+            },
+            "fontFamily": {
+                "headline-lg-mobile": ["Inter"],
+                "label-md": ["Inter"],
+                "headline-md": ["Inter"],
+                "body-md": ["Inter"],
+                "label-sm": ["Inter"],
+                "display-lg": ["Inter"],
+                "headline-lg": ["Inter"],
+                "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+
+    <link rel="stylesheet" href="loginpage.css"/>
+</head>
+<body class="bg-background min-h-screen flex flex-col">
+
+    <header class="bg-[#0A2947] border-b border-outline-variant dark:border-outline docked full-width top-0 z-50 sticky">
+        <!-- Di bawah ini max-w-container-max mx-auto sudah dihapus, dan px-lg diganti px-8 agar selalu pas di bodi web/pojok layar -->
+        <div class="flex justify-between items-center px-8 py-md w-full">
+            <div class="flex items-center gap-3 cursor-pointer transition-opacity active:opacity-70">
+                <img src="logo-fst.png" alt="Logo FST" class="h-14 w-auto object-contain"/>
+                
+                <div class="font-headline-md text-headline-md font-bold text-white">
+                    Perpustakaan FST
+                </div>
+            </div>
+            
+            <div class="flex items-center gap-md">
+                <span class="material-symbols-outlined text-white cursor-pointer hover:text-secondary-fixed transition-colors" data-icon="help_outline">help_outline</span>
+                <span class="material-symbols-outlined text-white cursor-pointer hover:text-secondary-fixed transition-colors" data-icon="dark_mode">dark_mode</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow flex items-stretch">
+        <div class="grid grid-cols-1 md:grid-cols-12 w-full">
+            <div class="hidden md:block md:col-span-6 lg:col-span-7 relative overflow-hidden bg-surface-container-low">
+                <div class="absolute inset-0 z-10 bg-gradient-to-r from-transparent to-surface-dim opacity-10"></div>
+                <img alt="Ilustrasi Perpustakaan Modern" class="w-full h-full object-cover object-center" src="login.jpg"/>
+            </div>
+
+                <div class="col-span-1 md:col-span-6 lg:col-span-5 flex flex-col justify-center px-6 md:px-12 py-6 bg-surface max-h-screen overflow-y-auto">
+                <div class="max-w-md w-full mx-auto space-y-xl">
+                    <div class="space-y-sm">
+                        <h1 class="text-2xl md:text-3xl font-bold text-primary">Akses Portal</h1>
+                        <p class="font-body-md text-body-md text-on-surface-variant">Silakan pilih peran Anda dan masukkan kredensial untuk mengakses sumber daya perpustakaan.</p>
+                    </div>
+
+                    <div class="relative segmented-control-bg flex items-center p-1 w-full">
+                        <div class="segmented-pill absolute h-full w-[33.33%] bg-white shadow-sm rounded-full z-0 left-0" id="active-pill"></div>
+                        <button class="role-btn z-10 flex-1 py-2 font-label-md text-label-md text-primary text-center transition-colors" onclick="switchRole('mahasiswa', 0)">Mahasiswa</button>
+                        <button class="role-btn z-10 flex-1 py-2 font-label-md text-label-md text-on-surface-variant text-center transition-colors" onclick="switchRole('dosen', 1)">Dosen</button>
+                        <button class="role-btn z-10 flex-1 py-2 font-label-md text-label-md text-on-surface-variant text-center transition-colors" onclick="switchRole('pustakawan', 2)">Pustakawan</button>
+                    </div>
+
+                    <form class="space-y-lg" id="login-form" onsubmit="handleLogin(event)">
+                        <div class="space-y-sm">
+                            <label class="block font-label-md text-label-md text-primary" for="identity" id="id-label">NIM / Email</label>
+                            <input class="w-full px-md py-sm border border-outline-variant rounded-lg bg-surface-container-lowest text-body-md input-focus-ring transition-all placeholder:text-outline" id="identity" name="identity" placeholder="Nomor Induk Mahasiswa atau email" required="" type="text"/>
+                        </div>
+                        <div class="space-y-sm">
+                            <div class="flex justify-between items-center">
+                                <label class="block font-label-md text-label-md text-primary" for="password">Kata Sandi</label>
+                                <a class="text-secondary font-label-md text-label-md hover:underline" href="#">Lupa Kata Sandi?</a>
+                            </div>
+                            <div class="relative">
+                                <input class="w-full px-md py-sm border border-outline-variant rounded-lg bg-surface-container-lowest text-body-md input-focus-ring transition-all placeholder:text-outline" id="password" name="password" placeholder="••••••••" required="" type="password"/>
+                                <button class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-outline-variant hover:text-on-surface" type="button">
+    <span class="material-symbols-outlined text-sm" data-icon="visibility">visibility</span>
+</button>
+</button>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-sm">
+                            <input class="w-4 h-4 rounded border-outline-variant text-secondary focus:ring-secondary" id="remember" type="checkbox"/>
+                            <label class="font-label-md text-label-md text-on-surface-variant" for="remember">Ingat Saya</label>
+                        </div>
+                        <button class="w-full bg-secondary hover:bg-on-secondary-fixed-variant text-on-secondary font-label-md text-label-md py-md rounded-lg flex justify-center items-center gap-sm transition-all shadow-md active:scale-[0.98]" id="submit-btn" type="submit">
+                            <span id="btn-text">Masuk</span>
+                            <span class="hidden animate-spin h-5 w-5 border-2 border-on-secondary border-t-transparent rounded-full" id="loading-spinner"></span>
+                        </button>
+                    </form>
+
+                    <div class="pt-md border-t border-outline-variant text-center">
+                        <p class="font-label-md text-label-md text-on-surface-variant">
+                            Belum punya akun? <a class="text-secondary hover:underline font-bold" href="#">Hubungi Pustakawan</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-surface-container-low dark:bg-surface-container-lowest border-t border-outline-variant dark:border-outline">
+        <div class="flex flex-col md:flex-row justify-between items-center px-lg py-xl w-full max-w-container-max mx-auto gap-md">
+            <div class="font-label-sm text-label-sm text-on-surface-variant">
+                © 2024 Fakultas Sains dan Teknologi. Hak cipta dilindungi undang-undang.
+            </div>
+            <div class="flex flex-wrap justify-center gap-lg">
+                <a class="font-label-sm text-label-sm text-on-surface-variant hover:underline hover:text-secondary transition-all" href="#">Kebijakan Privasi</a>
+                <a class="font-label-sm text-label-sm text-on-surface-variant hover:underline hover:text-secondary transition-all" href="#">Ketentuan Layanan</a>
+                <a class="font-label-sm text-label-sm text-on-surface-variant hover:underline hover:text-secondary transition-all" href="#">Dukungan Perpustakaan</a>
+                <a class="font-label-sm text-label-sm text-on-surface-variant hover:underline hover:text-secondary transition-all" href="#">Status Sistem</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="loginpage.js"></script>
+</body>
+</html>

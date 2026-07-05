@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html class="light" lang="id">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Katalog - Fakultas Sains dan Teknologi</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "secondary-fixed": "#d8e2ff",
+                      "inverse-primary": "#bec6e0",
+                      "inverse-on-surface": "#eff1f3",
+                      "surface-container-highest": "#e0e3e5",
+                      "secondary-fixed-dim": "#adc6ff",
+                      "background": "#f7f9fb",
+                      "surface": "#f7f9fb",
+                      "inverse-surface": "#2d3133",
+                      "surface-bright": "#f7f9fb",
+                      "primary": "#000000",
+                      "on-error-container": "#93000a",
+                      "on-tertiary": "#ffffff",
+                      "on-secondary": "#ffffff",
+                      "surface-tint": "#565e74",
+                      "on-secondary-container": "#fefcff",
+                      "surface-dim": "#d8dadc",
+                      "primary-fixed": "#dae2fd",
+                      "on-tertiary-container": "#75859d",
+                      "on-background": "#191c1e",
+                      "on-primary-fixed-variant": "#3f465c",
+                      "surface-container-high": "#e6e8ea",
+                      "on-surface": "#191c1e",
+                      "error": "#ba1a1a",
+                      "outline": "#76777d",
+                      "surface-container-lowest": "#ffffff",
+                      "primary-fixed-dim": "#bec6e0",
+                      "on-surface-variant": "#45464d",
+                      "on-error": "#ffffff",
+                      "tertiary-fixed": "#d3e4fe",
+                      "on-tertiary-fixed": "#0b1c30",
+                      "on-primary": "#ffffff",
+                      "surface-variant": "#e0e3e5",
+                      "on-primary-container": "#7c839b",
+                      "tertiary": "#000000",
+                      "surface-container": "#eceef0",
+                      "outline-variant": "#c6c6cd",
+                      "tertiary-container": "#0b1c30",
+                      "on-secondary-fixed-variant": "#004395",
+                      "primary-container": "#131b2e",
+                      "error-container": "#ffdad6",
+                      "secondary-container": "#2170e4",
+                      "secondary": "#0058be",
+                      "on-primary-fixed": "#131b2e",
+                      "on-tertiary-fixed-variant": "#38485d",
+                      "surface-container-low": "#f2f4f6",
+                      "tertiary-fixed-dim": "#b7c8e1",
+                      "on-secondary-fixed": "#001a42"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "gutter": "24px",
+                      "lg": "24px",
+                      "md": "16px",
+                      "xl": "32px",
+                      "unit": "4px",
+                      "xxl": "48px",
+                      "margin-mobile": "16px",
+                      "container-max": "1280px",
+                      "xs": "4px",
+                      "sm": "8px"
+              },
+              "fontFamily": {
+                      "body-lg": ["Inter"],
+                      "headline-lg-mobile": ["Inter"],
+                      "label-sm": ["Inter"],
+                      "body-md": ["Inter"],
+                      "headline-md": ["Inter"],
+                      "label-md": ["Inter"],
+                      "display-lg": ["Inter"],
+                      "headline-lg": ["Inter"]
+              },
+              "fontSize": {
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                      "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+    </script>
+    <link rel="stylesheet" href="berandapage.css">
+</head>
+<body class="bg-surface text-on-surface font-body-md overflow-x-hidden">
+
+<header class="bg-[#0A2947] border-b border-outline-variant dark:border-outline docked full-width top-0 z-50 sticky">
+  <div class="flex justify-between items-center px-6 py-md w-full">
+    
+    <div class="flex items-center gap-xl">
+      <div class="flex items-center gap-3 cursor-pointer transition-opacity active:opacity-70 mr-4">
+          <img src="logo-fst.png" class="h-14 w-auto object-contain">
+          <span class="text-headline-md font-headline-md font-bold text-white tracking-tight whitespace-nowrap">
+              Perpustakaan FST
+          </span>
+      </div>
+      
+      <div class="hidden md:flex items-center gap-lg">
+          <a href="berandapage.html" class="text-white hover:text-[#adc6ff] border-b-2 border-transparent hover:border-[#adc6ff] pb-1 font-medium transition-all duration-300">Beranda</a>
+          <a href="katalog.html" class="text-[#adc6ff] border-b-2 border-[#adc6ff] pb-1 font-bold transition-all duration-300">Katalog</a>
+          <a href="eresource.html" class="text-white hover:text-[#adc6ff] border-b-2 border-transparent hover:border-[#adc6ff] pb-1 font-medium transition-all duration-300">E-Resource</a>
+          <a href="panduan.html" class="text-white hover:text-[#adc6ff] border-b-2 border-transparent hover:border-[#adc6ff] pb-1 font-medium transition-all duration-300">Panduan</a>
+          
+          <div class="relative group">
+              <button class="text-white hover:text-[#adc6ff] border-b-2 border-transparent hover:border-[#adc6ff] pb-1 font-medium transition-all duration-300">Layanan ▾</button>
+              <div class="absolute left-0 mt-2 hidden group-hover:block bg-white rounded-xl shadow-xl border border-gray-200 overflow-hidden min-w-[220px] z-50">
+                  <a href="peminjaman.html" class="block px-4 py-3 hover:bg-blue-50 transition text-black">Peminjaman</a>
+                  <a href="riwayat-peminjaman.html" class="block px-4 py-3 hover:bg-blue-50 transition text-black">Riwayat Peminjaman</a>
+              </div>
+          </div>
+      </div>
+    </div> 
+
+    <div class="flex items-center gap-lg">
+        <a href="peminjaman.html" class="relative p-sm hover:bg-white/10 rounded-lg transition-all duration-200 active:scale-95" title="Tas Pinjaman">
+          <span class="material-symbols-outlined text-white" data-icon="backpack">backpack</span>
+          <span class="absolute top-1 right-1 flex h-4 w-4 items-center justify-center rounded-full bg-secondary text-[10px] font-bold text-white ring-2 ring-[#0A2947]">2</span>
+        </a>
+
+        <button class="relative p-sm hover:bg-white/10 rounded-lg transition-all duration-200 active:scale-95">
+          <span class="material-symbols-outlined text-white" data-icon="notifications">notifications</span>
+          <span class="absolute top-1.5 right-1.5 w-2 h-2 bg-error rounded-full ring-2 ring-[#0A2947]"></span>
+        </button>
+
+        <div class="w-10 h-10 rounded-full overflow-hidden border border-outline-variant cursor-pointer active:scale-95 transition-transform">
+          <img alt="Profile Picture" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCLjZWO16wC4NMqNWvNYbaPfsN2s9zARDaTdjHFznJG-1Mx-9LWbFBNyAiJ6owYLV4DMqFHqpG79V2nX8d1fEmJOmHRbyMVIc5U467AAb14wimT-hd9XKlMwBtD2OpZJDLnLJO82bo7bEVGzHh62zDe1Gp2GBsfzcrrX5NQw6F09ukfQKotiEC7AZ-e8qDFVtvvhHxJVixqrI-oe-Qf3fkm6XFCAn4qFAOsSpqwxVHMNOityQtoQj79"/>
+        </div>
+    </div>
+  </div>
+</header>
+
+<main class="pt-6 pb-xxl px-margin-mobile md:px-lg max-w-container-max mx-auto space-y-xxl">
+<section class="max-w-container-max mx-auto px-lg mb-xxl">
+<div class="relative group">
+<div class="absolute inset-y-0 left-md flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-outline">search</span>
+</div>
+<input class="w-full pl-xl pr-md py-xl bg-surface-container-low border border-outline-variant rounded-xl focus:ring-2 focus:ring-secondary/20 focus:border-secondary transition-all outline-none text-body-lg font-body-lg" placeholder="Cari literatur sains, jurnal teknologi, atau koleksi lainnya..." type="text"/>
+</div>
+<div class="flex flex-wrap gap-sm mt-md">
+<span class="text-label-md font-label-md text-on-surface-variant mr-sm self-center">Cari berdasarkan:</span>
+<button class="px-md py-sm bg-secondary text-white rounded-full text-label-md font-label-md transition-all active:scale-95">Judul</button>
+<button class="px-md py-sm bg-surface-container-high text-on-surface-variant hover:bg-outline-variant rounded-full text-label-md font-label-md transition-all active:scale-95">Penulis</button>
+<button class="px-md py-sm bg-surface-container-high text-on-surface-variant hover:bg-outline-variant rounded-full text-label-md font-label-md transition-all active:scale-95">Kategori</button>
+</div>
+</section>
+
+<section class="max-w-container-max mx-auto px-lg mb-xxl">
+<div class="flex items-center justify-between mb-lg">
+<h2 class="text-headline-lg font-headline-lg text-primary">Rekomendasi Buku Utama FST</h2>
+<a class="text-secondary text-label-md font-label-md hover:underline" href="#">Lihat Semua</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-lg h-auto md:h-[500px]">
+<div class="md:col-span-8 relative rounded-xl overflow-hidden group bg-primary-container">
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent z-10"></div>
+<img alt="Featured Book" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA3tEe5irbAWZPBH_5Clj1EkOHx27kp9kD7g-uQT7oS2pun9Yzw9494Ft7ItKM-Ei9CTrTv0yvmEq9B6bEJnmPknFaloW0ZykJf19xWSyvMWYdTyYok6PwEy1zN8Rsmu2NvX0-dRm8isTtyVbpa-fSUjglT3Myam1s6A8pFx-VrcRCYGy3JoWW_hoaiJ33pT5ofYUdEHUGxECXn6526Mo37yjUI7i1R325VJKbpDgG8wG8u5vGVBvs8"/>
+<div class="absolute bottom-0 left-0 p-xl z-20 w-full md:w-2/3">
+<div class="bg-secondary px-sm py-1 rounded text-white text-label-sm font-label-sm inline-block mb-sm">TERPOPULER 2024</div>
+<h3 class="text-white text-headline-lg font-headline-lg mb-xs">Prinsip Rekayasa Perangkat Lunak Modern</h3>
+<p class="text-secondary-fixed-dim text-body-md font-body-md mb-md">Oleh Dr. Ir. Johannes Gunawan</p>
+<div class="flex gap-md items-center">
+<span class="text-white text-label-md font-label-md flex items-center gap-xs">
+<span class="material-symbols-outlined text-[18px]">check_circle</span> Tersedia: 12 Stok
+                            </span>
+<div class="item-action-container" data-id="featured-1" data-title="Prinsip Rekayasa Perangkat Lunak">
+<button class="bg-white text-primary px-xl py-md rounded-lg font-bold text-label-md font-label-md hover:bg-secondary-fixed transition-colors main-action-btn" onclick="handlePinjam(this)">Pinjam Sekarang</button>
+<div class="hidden flex items-center bg-white rounded-lg p-1 counter-component">
+<button class="w-10 h-10 flex items-center justify-center hover:bg-surface-container rounded" onclick="updateQty(this, -1)">
+<span class="material-symbols-outlined text-primary">remove</span>
+</button>
+<span class="px-md font-bold text-primary qty-display">1</span>
+<button class="w-10 h-10 flex items-center justify-center hover:bg-surface-container rounded" onclick="updateQty(this, 1)">
+<span class="material-symbols-outlined text-primary">add</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="md:col-span-4 flex flex-col gap-lg">
+<div class="flex-1 bg-surface-container-low border border-outline-variant rounded-xl p-md flex gap-md group cursor-pointer hover:border-secondary transition-all">
+<div class="w-24 h-full shrink-0 bg-white shadow-sm overflow-hidden rounded-md">
+<img alt="Book Cover" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCsU1zd0GW_meZA8ZOWDSADIxwEFAzboFjIkgl37C7rxn-8SEfBw8adQ1wjvfB0nR6OubhQyZG-LIzCYYZX8EwFddw8CTrkZubvZvNpYqM_Ld0JPzzCF2WwueKbge0-HylCXX1y-uDCYPITpeNk48sDV6nUhFA1u5qoWklxrBZuRni8CibcU1gpDGRkvt0JWDoeIgkOvg9zNhCbz45jlXa3nl-DUELtlcCmLEw0vRaDiD8U9_Cs5hvq"/>
+</div>
+<div class="flex flex-col justify-between py-xs flex-1">
+<div>
+<h4 class="text-on-surface font-bold text-label-md line-clamp-2">Kalkulus Lanjut untuk Teknik</h4>
+<p class="text-on-surface-variant text-label-sm">Sarah P. Wilson, Ph.D</p>
+</div>
+<div class="item-action-container mt-2" data-id="sec-1" data-title="Kalkulus Lanjut">
+<button class="text-secondary text-label-sm font-bold flex items-center gap-xs hover:gap-md transition-all main-action-btn" onclick="handlePinjam(this)">
+                                    PINJAM SEKARANG <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+<div class="hidden flex items-center border border-outline-variant rounded-md p-0.5 counter-component w-fit">
+<button class="w-8 h-8 flex items-center justify-center hover:bg-surface-container rounded" onclick="updateQty(this, -1)">
+<span class="material-symbols-outlined text-xs">remove</span>
+</button>
+<span class="px-sm font-bold text-label-sm qty-display">1</span>
+<button class="w-8 h-8 flex items-center justify-center hover:bg-surface-container rounded" onclick="updateQty(this, 1)">
+<span class="material-symbols-outlined text-xs">add</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<div class="flex-1 bg-surface-container-low border border-outline-variant rounded-xl p-md flex gap-md group cursor-pointer hover:border-secondary transition-all">
+<div class="w-24 h-full shrink-0 bg-white shadow-sm overflow-hidden rounded-md">
+<img alt="Book Cover" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD4VT0yLSdBy3Yt6ls7jwjjwyoBud2-Z6nSrZzG2rdkZSvcGOj7HkHeHa7F_FM8EGioEqI2pVrrUH38gzOWAoGDfUrdMK4EEWW_-TKzu_UIzdRewy4Z21RRVbZnIWvLsteRIw3mnwrsIfulKlSpyq3KbL8AuU9-Ar-PCdbejcRDTKP4-LgSOeI1EHQ78ExL8sTh9tvW2kHYUAlZ0YmTIcZjp-THcZ09ynjaQva6htI8Qo6iMhuwsiP7"/>
+</div>
+<div class="flex flex-col justify-between py-xs flex-1">
+<div>
+<h4 class="text-on-surface font-bold text-label-md line-clamp-2">Kecerdasan Buatan dalam Industri</h4>
+<p class="text-on-surface-variant text-label-sm">Prof. Agus Mulyadi</p>
+</div>
+<div class="item-action-container mt-2" data-id="sec-2" data-title="Kecerdasan Buatan">
+<button class="text-secondary text-label-sm font-bold flex items-center gap-xs hover:gap-md transition-all main-action-btn" onclick="handlePinjam(this)">
+                                    PINJAM SEKARANG <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+<div class="hidden flex items-center border border-outline-variant rounded-md p-0.5 counter-component w-fit">
+<button class="w-8 h-8 flex items-center justify-center hover:bg-surface-container rounded" onclick="updateQty(this, -1)">
+<span class="material-symbols-outlined text-xs">remove</span>
+</button>
+<span class="px-sm font-bold text-label-sm qty-display">1</span>
+<button class="w-8 h-8 flex items-center justify-center hover:bg-surface-container rounded" onclick="updateQty(this, 1)">
+<span class="material-symbols-outlined text-xs">add</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="max-w-container-max mx-auto px-lg mb-xxl">
+<div class="flex items-center justify-between mb-lg">
+<h2 class="text-headline-md font-headline-md text-primary">Buku Terpopuler</h2>
+<div class="flex gap-sm">
+<button class="w-10 h-10 rounded-full border border-outline-variant flex items-center justify-center hover:bg-surface-container-low transition-all">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-10 h-10 rounded-full border border-outline-variant flex items-center justify-center hover:bg-surface-container-low transition-all">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-5 gap-lg">
+<div class="group flex flex-col">
+<div class="aspect-[3/4] rounded-xl overflow-hidden mb-md border border-outline-variant bg-surface-container-lowest relative">
+<img alt="Book Cover" class="w-full h-full object-cover group-hover:scale-105 transition-transform" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBHW-silwCn3L-3xapi2s8iUu6vucHSVEOm1kdDE9XcNgnNa8NQZZ1qrut6K1ecskTSckwmNnZnTkq6LnE5AKm1hqmpyrxfpXsMuGJFeix9J60RnXOn7FeLomCQNTXm7_7ihb5LuUxFgvF2Vb5MwpYGZlPe4_I3uy7rM4Nt2qEnAgMqUXW3VwCensLcx8LXvRisqV5c-2zjGaYaK0RKlMW3_Ks45sw1pvtWL9KxqbJ5lT4XDU22L5q_"/>
+<div class="absolute top-sm right-sm">
+<span class="bg-green-100 text-green-800 text-[10px] px-sm py-0.5 rounded-full font-bold">Tersedia: 5 Stok</span>
+</div>
+</div>
+<h3 class="text-on-surface font-bold text-body-md mb-xs line-clamp-1">Data Science Essentials</h3>
+<p class="text-on-surface-variant text-label-sm mb-md">Kevin Thompson</p>
+<div class="mt-auto item-action-container" data-id="book-1" data-title="Data Science Essentials">
+<button class="w-full py-sm border border-secondary text-secondary rounded-lg text-label-md font-bold hover:bg-secondary hover:text-white transition-all active:scale-95 main-action-btn" onclick="handlePinjam(this)">Pinjam Sekarang</button>
+<div class="hidden flex items-center justify-between border border-secondary rounded-lg p-0.5 counter-component">
+<button class="w-10 h-10 flex items-center justify-center hover:bg-secondary/10 rounded" onclick="updateQty(this, -1)">
+<span class="material-symbols-outlined text-secondary">remove</span>
+</button>
+<span class="font-bold text-secondary qty-display">1</span>
+<button class="w-10 h-10 flex items-center justify-center hover:bg-secondary/10 rounded" onclick="updateQty(this, 1)">
+<span class="material-symbols-outlined text-secondary">add</span>
+</button>
+</div>
+</div>
+</div>
+<div class="group flex flex-col">
+<div class="aspect-[3/4] rounded-xl overflow-hidden mb-md border border-outline-variant bg-surface-container-lowest relative">
+<img alt="Book Cover" class="w-full h-full object-cover group-hover:scale-105 transition-transform" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCbXksyi__IXPgkrEev4lMwcLTAWEDscGUfqeh1LVG9nEexY7yQFB61Jx_hYLhD39SLSmCi0FokThRW07l_7uixsKBZYpbR3gjoRyx3hgsBrti2y8zbo614isWd37-lIVd400AefVz2gK0xINNKmk-oYEJ6SLFxDCx1fcKWk3YGUecIiigrWYlp2noDxG0fRlxW8KtdULHex8cjoLavDrUiPvIlBqWixF5A29oDWmftVr10JgtKT1GJ"/>
+<div class="absolute top-sm right-sm">
+<span class="bg-green-100 text-green-800 text-[10px] px-sm py-0.5 rounded-full font-bold">Tersedia: 8 Stok</span>
+</div>
+</div>
+<h3 class="text-on-surface font-bold text-body-md mb-xs line-clamp-1">Physics for Engineers</h3>
+<p class="text-on-surface-variant text-label-sm mb-md">Lester R. Brown</p>
+<div class="mt-auto item-action-container" data-id="book-2" data-title="Physics for Engineers">
+<button class="w-full py-sm border border-secondary text-secondary rounded-lg text-label-md font-bold hover:bg-secondary hover:text-white transition-all active:scale-95 main-action-btn" onclick="handlePinjam(this)">Pinjam Sekarang</button>
+<div class="hidden flex items-center justify-between border border-secondary rounded-lg p-0.5 counter-component">
+<button class="w-10 h-10 flex items-center justify-center hover:bg-secondary/10 rounded" onclick="updateQty(this, -1)">
+<span class="material-symbols-outlined text-secondary">remove</span>
+</button>
+<span class="font-bold text-secondary qty-display">1</span>
+<button class="w-10 h-10 flex items-center justify-center hover:bg-secondary/10 rounded" onclick="updateQty(this, 1)">
+<span class="material-symbols-outlined text-secondary">add</span>
+</button>
+</div>
+</div>
+</div>
+<div class="group flex flex-col">
+<div class="aspect-[3/4] rounded-xl overflow-hidden mb-md border border-outline-variant bg-surface-container-lowest relative">
+<img alt="Book Cover" class="w-full h-full object-cover group-hover:scale-105 transition-transform" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJ9WM78GxgK3-FyMXPyMqVAbTqd0-XKG0t_3ogPSPlawHlhqzshduRjs0ha8F56rtWnohzCfpJAzQm6xe3vR3M-gHiqxvBIrSkvFfoPuo32Xznyb1gkiHj9vIJJZC5_77k6kKzNXkFt-2FWVr_LRHgWCLPD0ZJD_IGHjBj-g1T9nzW-qt5_C87rwQTGUJyEy6fWU-xzjPrnNGEsgeqKj43VUwQi8g4HMcMRjU9iP2PhG1tD0iiCEhq"/>
+<div class="absolute top-sm right-sm">
+<span class="bg-red-100 text-red-800 text-[10px] px-sm py-0.5 rounded-full font-bold">Tersedia: 1 Stok</span>
+</div>
+</div>
+<h3 class="text-on-surface font-bold text-body-md mb-xs line-clamp-1">Kimia Struktur Lanjut</h3>
+<p class="text-on-surface-variant text-label-sm mb-md">Dr. Ahmad Faisal</p>
+<div class="mt-auto item-action-container" data-id="book-3" data-title="Kimia Struktur Lanjut">
+<button class="w-full py-sm border border-secondary text-secondary rounded-lg text-label-md font-bold hover:bg-secondary hover:text-white transition-all active:scale-95 main-action-btn" onclick="handlePinjam(this)">Pinjam Sekarang</button>
+<div class="hidden flex items-center justify-between border border-secondary rounded-lg p-0.5 counter-component">
+<button class="w-10 h-10 flex items-center justify-center hover:bg-secondary/10 rounded" onclick="updateQty(this, -1)">
+<span class="material-symbols-outlined text-secondary">remove</span>
+</button>
+<span class="font-bold text-secondary qty-display">1</span>
+<button class="w-10 h-10 flex items-center justify-center hover:bg-secondary/10 rounded" onclick="updateQty(this, 1)">
+<span class="material-symbols-outlined text-secondary">add</span>
+</button>
+</div>
+</div>
+</div>
+<div class="group flex flex-col">
+<div class="aspect-[3/4] rounded-xl overflow-hidden mb-md border border-outline-variant bg-surface-container-lowest relative">
+<img alt="Book Cover" class="w-full h-full object-cover group-hover:scale-105 transition-transform" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAI4gefJ2VSulQKGYoIueP0nLoD-ftbTJv79firnEHV2zuWOdjOyZxku3IlgTK6K189LeEgq0AK1Ajb1EPDwZbVMoxfinLlI4seLvH8cUToTtelaeCH9N3g1ILZP0ZFWTR3ArkfG77Kr0DEk_q9XwgI-76tuRiftCISVSnOAOIu8nZZvUoy2uxU2KjMHUud2qPYZQOLXJ3vD3HwI6-GIduADgMlPoXvQuB4bftK1OCl2lrBpx1GQ212"/>
+<div class="absolute top-sm right-sm">
+<span class="bg-green-100 text-green-800 text-[10px] px-sm py-0.5 rounded-full font-bold">Tersedia: 15 Stok</span>
+</div>
+</div>
+<h3 class="text-on-surface font-bold text-body-md mb-xs line-clamp-1">Perancangan Digital</h3>
+<p class="text-on-surface-variant text-label-sm mb-md">Ir. Bambang S.</p>
+<div class="mt-auto item-action-container" data-id="book-4" data-title="Perancangan Digital">
+<button class="w-full py-sm border border-secondary text-secondary rounded-lg text-label-md font-bold hover:bg-secondary hover:text-white transition-all active:scale-95 main-action-btn" onclick="handlePinjam(this)">Pinjam Sekarang</button>
+<div class="hidden flex items-center justify-between border border-secondary rounded-lg p-0.5 counter-component">
+<button class="w-10 h-10 flex items-center justify-center hover:bg-secondary/10 rounded" onclick="updateQty(this, -1)">
+<span class="material-symbols-outlined text-secondary">remove</span>
+</button>
+<span class="font-bold text-secondary qty-display">1</span>
+<button class="w-10 h-10 flex items-center justify-center hover:bg-secondary/10 rounded" onclick="updateQty(this, 1)">
+<span class="material-symbols-outlined text-secondary">add</span>
+</button>
+</div>
+</div>
+</div>
+<div class="group flex flex-col">
+<div class="aspect-[3/4] rounded-xl overflow-hidden mb-md border border-outline-variant bg-surface-container-lowest relative">
+<img alt="Book Cover" class="w-full h-full object-cover group-hover:scale-105 transition-transform" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQ_zB54jzpYvb4uPwPG2Dp7ngTtTvT_27hgxu9loD_l88vtMYUXCyRNvE8hTYQIsAdcB7duldhsUdnn0ehU7vDdZA_sDv4SfKoNQK3Uwox0qSAuMKkZFJS-0gJ4imylfkWD6E1Vtr38DXAuPkT6UDyIQcn1D4EoujOFbivOgAJ5KZhlZApBq_Wu3KIbL0cRbNguRLlbrZA_9AL2fxOors0Qt1ValxLUU7GZJ-PTTY99VFLkCXDT3xo"/>
+<div class="absolute top-sm right-sm">
+<span class="bg-green-100 text-green-800 text-[10px] px-sm py-0.5 rounded-full font-bold">Tersedia: 4 Stok</span>
+</div>
+</div>
+<h3 class="text-on-surface font-bold text-body-md mb-xs line-clamp-1">Energi Terbarukan</h3>
+<p class="text-on-surface-variant text-label-sm mb-md">Michael Green</p>
+<div class="mt-auto item-action-container" data-id="book-5" data-title="Energi Terbarukan">
+<button class="w-full py-sm border border-secondary text-secondary rounded-lg text-label-md font-bold hover:bg-secondary hover:text-white transition-all active:scale-95 main-action-btn" onclick="handlePinjam(this)">Pinjam Sekarang</button>
+<div class="hidden flex items-center justify-between border border-secondary rounded-lg p-0.5 counter-component">
+<button class="w-10 h-10 flex items-center justify-center hover:bg-secondary/10 rounded" onclick="updateQty(this, -1)">
+<span class="material-symbols-outlined text-secondary">remove</span>
+</button>
+<span class="font-bold text-secondary qty-display">1</span>
+<button class="w-10 h-10 flex items-center justify-center hover:bg-secondary/10 rounded" onclick="updateQty(this, 1)">
+<span class="material-symbols-outlined text-secondary">add</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="max-w-container-max mx-auto px-lg mt-xxl">
+<h2 class="text-headline-md font-headline-md text-primary mb-lg">Koleksi Terbaru</h2>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-lg">
+<div class="flex gap-md bg-white p-sm rounded-lg border border-outline-variant hover:shadow-lg transition-all duration-300">
+<div class="w-20 aspect-[2/3] shrink-0 rounded overflow-hidden">
+<img alt="Book Cover" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB3Jk5I4XbN-Y87YTVi7GpU4caTJRrk9JkH5oYPSQ4PduyJS_6-P7MFq9Y_8OZP_Zj__pKWwpGDelVqNbAOXOyeUs1x9FzHOA5r2NV-9s04Jv0z7xOGh9y8XN1o-J3QFEzFm2Q030fGK7Cm5PpA_f0iNVl50utrfxvSb1f5nvTwp_fQIoSx9XnDuTbAs1v36VNrzUqoNqOkuqd9n7ZB8Hv6oD7dF79GFnl3WSd74DFQXNyfcPekWHIS"/>
+</div>
+<div class="flex flex-col justify-between overflow-hidden flex-1">
+<div>
+<h4 class="text-on-surface font-bold text-label-md line-clamp-2">Genetika Molekuler Kontemporer</h4>
+<p class="text-on-surface-variant text-label-sm italic truncate">Dr. Rina Astuti</p>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-xs text-secondary font-bold">Baru</span>
+<div class="item-action-container" data-id="mini-1" data-title="Genetika Molekuler">
+<button class="p-1 hover:bg-secondary-fixed rounded transition-colors main-action-btn" onclick="handlePinjam(this)">
+<span class="material-symbols-outlined text-[20px]">school</span>
+</button>
+<div class="hidden flex items-center bg-surface-container-low rounded p-0.5 counter-component">
+<button class="w-6 h-6 flex items-center justify-center" onclick="updateQty(this, -1)">
+<span class="material-symbols-outlined text-[14px]">remove</span>
+</button>
+<span class="px-1 text-[12px] font-bold qty-display">1</span>
+<button class="w-6 h-6 flex items-center justify-center" onclick="updateQty(this, 1)">
+<span class="material-symbols-outlined text-[14px]">add</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="flex gap-md bg-white p-sm rounded-lg border border-outline-variant hover:shadow-lg transition-all duration-300">
+<div class="w-20 aspect-[2/3] shrink-0 rounded overflow-hidden">
+<img alt="Book Cover" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQE-nVd321zYWWqQPFjCMjFnrS7Az2ENATft-B3vX2rauYalvC8RxikHNrZQcKvJV1timNgpljCPLwH8PAeKO0WI0QBTNCAodGsd-PfOoOE9ypRxqF2CFLpNaqQV961IPnDLYfpxE35oqJ65o8zoUCxs_hlUEqMwE5-Ed_q6u-OnglaTdIPPLTF81APOhn_ntCNWnuSrPeZdc5risgk_oerM_omhAEyAOywSW0dM6ru_HtbJh0vaxr"/>
+</div>
+<div class="flex flex-col justify-between overflow-hidden flex-1">
+<div>
+<h4 class="text-on-surface font-bold text-label-md line-clamp-2">Robotika & Automasi Industri</h4>
+<p class="text-on-surface-variant text-label-sm italic truncate">Eng. Thomas Edison Jr.</p>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-xs text-secondary font-bold">Baru</span>
+<div class="item-action-container" data-id="mini-2" data-title="Robotika & Automasi">
+<button class="p-1 hover:bg-secondary-fixed rounded transition-colors main-action-btn" onclick="handlePinjam(this)">
+<span class="material-symbols-outlined text-[20px]">school</span>
+</button>
+<div class="hidden flex items-center bg-surface-container-low rounded p-0.5 counter-component">
+<button class="w-6 h-6 flex items-center justify-center" onclick="updateQty(this, -1)">
+<span class="material-symbols-outlined text-[14px]">remove</span>
+</button>
+<span class="px-1 text-[12px] font-bold qty-display">1</span>
+<button class="w-6 h-6 flex items-center justify-center" onclick="updateQty(this, 1)">
+<span class="material-symbols-outlined text-[14px]">add</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="flex gap-md bg-white p-sm rounded-lg border border-outline-variant hover:shadow-lg transition-all duration-300">
+<div class="w-20 aspect-[2/3] shrink-0 rounded overflow-hidden">
+<img alt="Book Cover" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcDhlsWBZZF6Cx5bB8gPciMfuMJJlC7Gk5DxPU_YE2y4n_1-_gJ3VFV4jE4RA3djjbL_ObeXyVtpZARggiBHYdUfxf_pXpJraftCwhbqB24s-Ou5p_TdSrsypKPQDCo7q2tZNRurIGv68DvcR0NSOdqHp1Nmrw0YPtxTyGY7czWjiicYUU9B8_f2Qat0DJr7i2c6WmHJUtnbldrFgJ3nMQz8d6waumJdy6k5j36sISDzdGKYw2qTKq"/>
+</div>
+<div class="flex flex-col justify-between overflow-hidden flex-1">
+<div>
+<h4 class="text-on-surface font-bold text-label-md line-clamp-2">Sintesis Organik Tingkat Lanjut</h4>
+<p class="text-on-surface-variant text-label-sm italic truncate">Prof. Heru Wijaya</p>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-xs text-secondary font-bold">Baru</span>
+<div class="item-action-container" data-id="mini-3" data-title="Sintesis Organik">
+<button class="p-1 hover:bg-secondary-fixed rounded transition-colors main-action-btn" onclick="handlePinjam(this)">
+<span class="material-symbols-outlined text-[20px]">school</span>
+</button>
+<div class="hidden flex items-center bg-surface-container-low rounded p-0.5 counter-component">
+<button class="w-6 h-6 flex items-center justify-center" onclick="updateQty(this, -1)">
+<span class="material-symbols-outlined text-[14px]">remove</span>
+</button>
+<span class="px-1 text-[12px] font-bold qty-display">1</span>
+<button class="w-6 h-6 flex items-center justify-center" onclick="updateQty(this, 1)">
+<span class="material-symbols-outlined text-[14px]">add</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+
+<script>
+// Contoh fungsi JavaScript pendukung tombol pinjam jika diperlukan
+function handlePinjam(button) {
+    const container = button.closest('.item-action-container');
+    button.classList.add('hidden');
+    const counter = container.querySelector('.counter-component');
+    if (counter) counter.classList.remove('hidden');
+}
+
+function updateQty(button, delta) {
+    const container = button.closest('.item-action-container');
+    const display = container.querySelector('.qty-display');
+    let current = parseInt(display.textContent);
+    current += delta;
+    if (current <= 0) {
+        container.querySelector('.counter-component').classList.add('hidden');
+        container.querySelector('.main-action-btn').classList.remove('hidden');
+    } else {
+        display.textContent = current;
+    }
+}
+</script>
+</body>
+</html>

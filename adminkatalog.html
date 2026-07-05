@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-container": "#0a2947",
+                    "primary-fixed": "#d2e4ff",
+                    "on-secondary-container": "#194b86",
+                    "secondary": "#325f9b",
+                    "secondary-fixed": "#d5e3ff",
+                    "on-primary-fixed": "#001c37",
+                    "inverse-on-surface": "#f1f0f3",
+                    "on-tertiary-fixed": "#0b1c30",
+                    "secondary-fixed-dim": "#a7c8ff",
+                    "on-primary-fixed-variant": "#2e4868",
+                    "inverse-primary": "#aec8ee",
+                    "tertiary-container": "#19293d",
+                    "error-container": "#ffdad6",
+                    "on-surface": "#1a1c1e",
+                    "on-secondary-fixed": "#001c3b",
+                    "surface-bright": "#faf9fc",
+                    "surface-container-highest": "#e3e2e5",
+                    "surface-container": "#efedf0",
+                    "outline-variant": "#c3c6ce",
+                    "on-primary-container": "#7791b4",
+                    "surface-tint": "#466081",
+                    "on-tertiary": "#ffffff",
+                    "on-error": "#ffffff",
+                    "tertiary-fixed": "#d3e4fe",
+                    "on-background": "#1a1c1e",
+                    "primary": "#00142a",
+                    "error": "#ba1a1a",
+                    "on-secondary-fixed-variant": "#124782",
+                    "secondary-container": "#93bdff",
+                    "tertiary-fixed-dim": "#b7c8e1",
+                    "on-surface-variant": "#43474d",
+                    "surface-dim": "#dad9dc",
+                    "surface": "#faf9fc",
+                    "surface-container-low": "#f4f3f6",
+                    "on-primary": "#ffffff",
+                    "inverse-surface": "#2f3033",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary-container": "#8090a8",
+                    "on-secondary": "#ffffff",
+                    "tertiary": "#031427",
+                    "on-error-container": "#93000a",
+                    "background": "#faf9fc",
+                    "outline": "#74777e",
+                    "on-tertiary-fixed-variant": "#38485d",
+                    "primary-fixed-dim": "#aec8ee",
+                    "surface-variant": "#e3e2e5",
+                    "surface-container-high": "#e9e8eb"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "container-padding": "2rem",
+                    "stack-sm": "0.5rem",
+                    "sidebar-width": "260px",
+                    "grid-gutter": "1.5rem",
+                    "stack-md": "1rem",
+                    "stack-lg": "1.5rem"
+            },
+            "fontFamily": {
+                    "body-md": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "h3": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "h2": ["Inter"],
+                    "stats-number": ["Inter"],
+                    "label-md": ["Inter"],
+                    "h1": ["Inter"]
+            },
+            "fontSize": {
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                    "h3": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "h2": ["20px", {"lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "stats-number": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "h1": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        .modal-backdrop { background-color: rgba(0, 20, 42, 0.4); backdrop-filter: blur(4px); }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md overflow-hidden">
+<!-- Sidebar Shell -->
+<aside class="fixed left-0 top-0 h-full w-[260px] bg-primary-container flex flex-col py-6 border-r border-outline-variant z-50">
+<!-- Brand Header -->
+<div class="px-6 mb-10">
+<h2 class="font-h2 text-h2 font-bold text-on-primary">Perpustakaan FST</h2>
+<p class="font-label-md text-label-md text-on-primary-container tracking-wider uppercase">Admin Console</p>
+</div>
+<!-- Main Navigation -->
+<nav class="flex-1 px-3 space-y-1">
+
+<a class="flex items-center gap-3 px-4 py-3 text-on-primary-container font-medium hover:bg-primary hover:text-on-primary-fixed transition-colors duration-200 ease-in-out"
+   href="adminberanda.html">
+    <span class="material-symbols-outlined">dashboard</span>
+    <span class="font-label-md text-label-md">Beranda</span>
+</a>
+
+<!-- Katalog -->
+<a class="flex items-center gap-3 px-4 py-3 text-on-primary font-bold border-l-4 border-secondary-container bg-primary-container transition-colors duration-200 ease-in-out"
+   href="adminkatalog.html">
+    <span class="material-symbols-outlined">menu_book</span>
+    <span class="font-label-md text-label-md">Katalog</span>
+</a>
+
+<!-- Sirkulasi -->
+<a class="flex items-center gap-3 px-4 py-3 text-on-primary-container font-medium hover:bg-primary hover:text-on-primary-fixed transition-colors duration-200 ease-in-out"
+   href="adminsirkulasi.html">
+    <span class="material-symbols-outlined">autorenew</span>
+    <span class="font-label-md text-label-md">Sirkulasi</span>
+</a>
+
+<!-- Manajemen Anggota -->
+<a class="flex items-center gap-3 px-4 py-3 text-on-primary-container font-medium hover:bg-primary hover:text-on-primary-fixed transition-colors duration-200 ease-in-out"
+   href="adminmanajemen.html">
+    <span class="material-symbols-outlined">group</span>
+    <span class="font-label-md text-label-md">Manajemen Anggota</span>
+</a>
+
+<!-- Laporan -->
+<a class="flex items-center gap-3 px-4 py-3 text-on-primary-container font-medium hover:bg-primary hover:text-on-primary-fixed transition-colors duration-200 ease-in-out"
+   href="adminlaporan.html">
+    <span class="material-symbols-outlined">assessment</span>
+    <span class="font-label-md text-label-md">Laporan</span>
+</a>
+</nav>
+<!-- Footer Navigation -->
+<div class="px-3 border-t border-on-primary-container/20 pt-4 mt-auto">
+<a class="flex items-center gap-3 px-4 py-3 text-on-primary-container font-medium hover:bg-primary transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+<span class="font-label-md text-label-md">Profil Pustakawan</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-primary-container font-medium hover:bg-primary transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-label-md text-label-md">Keluar</span>
+</a>
+</div>
+</aside>
+<!-- Header AppBar -->
+<header class="fixed top-0 right-0 w-[calc(100%-260px)] h-16 bg-surface flex justify-between items-center px-container-padding border-b border-outline-variant z-40">
+<div class="flex items-center gap-4 flex-1">
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full bg-surface-container-low border-none rounded-lg pl-10 pr-4 py-2 text-body-md focus:ring-2 focus:ring-secondary" placeholder="Cari Koleksi..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex gap-4">
+<button class="text-on-surface-variant hover:text-secondary-container transition-colors scale-95 active:opacity-80">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-secondary-container transition-colors scale-95 active:opacity-80">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+</div>
+<div class="h-8 w-8 rounded-full overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="Professional headshot of a female librarian in a modern university setting, clean white background, corporate style photography, high definition, soft lighting, wearing professional business casual attire." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBFjdFlF8wVZjopSpsjuzR12O1siPM4M8T4vIpvkCLYBqB-td4Fs37WNNNV6qyIefMJqi3RcSvIb0v8X4Vqyf5c7h2hI7BFAmwVZTzp2Khc9LcF-Vs4E5BHijCwoA3o2U82OMI-xbyOGY03N8JbiIzFS_66SSLBk07757sx_V15MC39Q9qjpjE4SUdOuxwX_StA4-exAXHykohKKO3cCwrtJiRq2gJnOVp9CBFDQZKS31B5Mag3wyNb"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-[260px] pt-16 h-screen overflow-y-auto">
+<div class="p-container-padding">
+<!-- Page Header Actions -->
+<div class="flex justify-between items-end mb-8">
+<div>
+<h1 class="font-h1 text-h1 text-primary mb-1">Manajemen Koleksi Buku</h1>
+<p class="font-body-md text-on-surface-variant">Kelola data inventaris, status, dan lokasi buku perpustakaan.</p>
+</div>
+<button class="flex items-center gap-2 bg-primary-container text-on-primary px-6 py-2.5 rounded-lg font-h3 transition-all hover:bg-secondary active:scale-95" onclick="openModal()">
+<span class="material-symbols-outlined">add</span>
+                    Tambah Buku Baru
+                </button>
+</div>
+<!-- Dashboard Filters Grid -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+<div class="bg-surface p-4 rounded-xl border border-outline-variant">
+<label class="font-label-md text-on-surface-variant block mb-2 uppercase tracking-tighter">Kategori</label>
+<select class="w-full bg-transparent border-outline border rounded-md text-body-md py-2 focus:ring-primary">
+<option>Semua Kategori</option>
+<option>Informatika</option>
+<option>Matematika</option>
+<option>Fisika</option>
+<option>Biologi</option>
+</select>
+</div>
+<div class="bg-surface p-4 rounded-xl border border-outline-variant">
+<label class="font-label-md text-on-surface-variant block mb-2 uppercase tracking-tighter">Lokasi Rak</label>
+<select class="w-full bg-transparent border-outline border rounded-md text-body-md py-2 focus:ring-primary">
+<option>Semua Lokasi</option>
+<option>A-01 (Umum)</option>
+<option>B-05 (Teknologi)</option>
+<option>C-02 (Sains)</option>
+</select>
+</div>
+<div class="bg-surface p-4 rounded-xl border border-outline-variant">
+<label class="font-label-md text-on-surface-variant block mb-2 uppercase tracking-tighter">Status Stok</label>
+<select class="w-full bg-transparent border-outline border rounded-md text-body-md py-2 focus:ring-primary">
+<option>Tersedia</option>
+<option>Dipinjam</option>
+<option>Habis</option>
+<option>Rusak</option>
+</select>
+</div>
+<div class="bg-surface p-4 rounded-xl border border-outline-variant flex items-end">
+<button class="w-full border border-secondary text-secondary font-h3 py-2 rounded-md hover:bg-secondary-fixed transition-colors">
+                        Reset Filter
+                    </button>
+</div>
+</div>
+<!-- Data Table Container -->
+<div class="bg-surface rounded-xl border border-outline-variant overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant">
+<th class="px-6 py-4 font-label-md text-on-surface-variant uppercase tracking-wider">ISBN / ID</th>
+<th class="px-6 py-4 font-label-md text-on-surface-variant uppercase tracking-wider">Judul Buku</th>
+<th class="px-6 py-4 font-label-md text-on-surface-variant uppercase tracking-wider">Kategori</th>
+<th class="px-6 py-4 font-label-md text-on-surface-variant uppercase tracking-wider">Lokasi Rak</th>
+<th class="px-6 py-4 font-label-md text-on-surface-variant uppercase tracking-wider">Stok / Kondisi</th>
+<th class="px-6 py-4 font-label-md text-on-surface-variant uppercase tracking-wider text-right">Aksi</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="px-6 py-4 font-body-md text-primary font-medium">978-602-03-1234-5</td>
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="font-h3 text-on-surface">Algoritma &amp; Struktur Data</span>
+<span class="text-body-sm text-on-surface-variant">Rinaldi Munir</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="bg-secondary-fixed text-on-secondary-fixed-variant px-3 py-1 rounded-full text-label-md">Informatika</span>
+</td>
+<td class="px-6 py-4 font-body-md text-on-surface">B-05 / TK-01</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="font-h3 text-on-surface">12</span>
+<span class="bg-green-100 text-green-800 px-2 py-0.5 rounded text-[10px] font-bold uppercase">Bagus</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2">
+<button class="p-2 text-secondary hover:bg-secondary-fixed rounded-lg transition-colors">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="p-2 text-error hover:bg-error-container rounded-lg transition-colors">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="px-6 py-4 font-body-md text-primary font-medium">978-979-12-3456-7</td>
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="font-h3 text-on-surface">Kalkulus Edisi ke-9</span>
+<span class="text-body-sm text-on-surface-variant">Purcell &amp; Varberg</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="bg-secondary-fixed text-on-secondary-fixed-variant px-3 py-1 rounded-full text-label-md">Matematika</span>
+</td>
+<td class="px-6 py-4 font-body-md text-on-surface">A-01 / MT-03</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="font-h3 text-on-surface">5</span>
+<span class="bg-yellow-100 text-yellow-800 px-2 py-0.5 rounded text-[10px] font-bold uppercase">Lama</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2">
+<button class="p-2 text-secondary hover:bg-secondary-fixed rounded-lg transition-colors">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="p-2 text-error hover:bg-error-container rounded-lg transition-colors">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="px-6 py-4 font-body-md text-primary font-medium">978-013-46-8599-1</td>
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="font-h3 text-on-surface">Clean Code</span>
+<span class="text-body-sm text-on-surface-variant">Robert C. Martin</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="bg-secondary-fixed text-on-secondary-fixed-variant px-3 py-1 rounded-full text-label-md">Informatika</span>
+</td>
+<td class="px-6 py-4 font-body-md text-on-surface">B-05 / TK-12</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="font-h3 text-on-surface">2</span>
+<span class="bg-green-100 text-green-800 px-2 py-0.5 rounded text-[10px] font-bold uppercase">Bagus</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2">
+<button class="p-2 text-secondary hover:bg-secondary-fixed rounded-lg transition-colors">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="p-2 text-error hover:bg-error-container rounded-lg transition-colors">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination Footer -->
+<div class="px-6 py-4 border-t border-outline-variant flex items-center justify-between">
+<p class="text-body-sm text-on-surface-variant">Menampilkan 1 - 10 dari 2,450 koleksi</p>
+<div class="flex items-center gap-2">
+<button class="p-2 rounded hover:bg-surface-container-high transition-colors"><span class="material-symbols-outlined">chevron_left</span></button>
+<button class="px-3 py-1 bg-primary-container text-on-primary rounded font-label-md">1</button>
+<button class="px-3 py-1 hover:bg-surface-container-high rounded font-label-md">2</button>
+<button class="px-3 py-1 hover:bg-surface-container-high rounded font-label-md">3</button>
+<button class="p-2 rounded hover:bg-surface-container-high transition-colors"><span class="material-symbols-outlined">chevron_right</span></button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Modal Overlay: Tambah Buku -->
+<div class="fixed inset-0 z-[100] hidden flex items-center justify-center p-4" id="addBookModal">
+<div class="modal-backdrop absolute inset-0" onclick="closeModal()"></div>
+<div class="relative bg-surface w-full max-w-2xl rounded-2xl shadow-2xl overflow-hidden animate-in fade-in zoom-in duration-300">
+<div class="px-8 py-6 bg-primary-container text-on-primary flex justify-between items-center">
+<div>
+<h2 class="font-h2 text-h2">Tambah Koleksi Baru</h2>
+<p class="text-body-sm opacity-80">Masukkan informasi detail buku ke dalam database.</p>
+</div>
+<button class="p-2 hover:bg-primary rounded-full transition-colors" onclick="closeModal()">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<form class="p-8 grid grid-cols-2 gap-6">
+<div class="col-span-2 md:col-span-1">
+<label class="block text-label-md text-on-surface-variant uppercase mb-2">ISBN / Identitas</label>
+<input class="w-full border-outline border rounded-lg px-4 py-3 text-body-md focus:ring-2 focus:ring-primary-container outline-none" placeholder="Contoh: 978-602-xxx" type="text"/>
+</div>
+<div class="col-span-2 md:col-span-1">
+<label class="block text-label-md text-on-surface-variant uppercase mb-2">Tahun Terbit</label>
+<input class="w-full border-outline border rounded-lg px-4 py-3 text-body-md focus:ring-2 focus:ring-primary-container outline-none" placeholder="2023" type="number"/>
+</div>
+<div class="col-span-2">
+<label class="block text-label-md text-on-surface-variant uppercase mb-2">Judul Lengkap Buku</label>
+<input class="w-full border-outline border rounded-lg px-4 py-3 text-body-md focus:ring-2 focus:ring-primary-container outline-none" placeholder="Masukkan judul buku..." type="text"/>
+</div>
+<div class="col-span-2 md:col-span-1">
+<label class="block text-label-md text-on-surface-variant uppercase mb-2">Penulis / Pengarang</label>
+<input class="w-full border-outline border rounded-lg px-4 py-3 text-body-md focus:ring-2 focus:ring-primary-container outline-none" placeholder="Nama penulis..." type="text"/>
+</div>
+<div class="col-span-2 md:col-span-1">
+<label class="block text-label-md text-on-surface-variant uppercase mb-2">Penerbit</label>
+<input class="w-full border-outline border rounded-lg px-4 py-3 text-body-md focus:ring-2 focus:ring-primary-container outline-none" placeholder="Nama penerbit..." type="text"/>
+</div>
+<div class="col-span-2 md:col-span-1">
+<label class="block text-label-md text-on-surface-variant uppercase mb-2">Kategori</label>
+<select class="w-full border-outline border rounded-lg px-4 py-3 text-body-md focus:ring-2 focus:ring-primary-container outline-none bg-transparent">
+<option>Pilih Kategori</option>
+<option>Informatika</option>
+<option>Matematika</option>
+<option>Fisika</option>
+</select>
+</div>
+<div class="col-span-2 md:col-span-1">
+<label class="block text-label-md text-on-surface-variant uppercase mb-2">Lokasi Rak</label>
+<input class="w-full border-outline border rounded-lg px-4 py-3 text-body-md focus:ring-2 focus:ring-primary-container outline-none" placeholder="Contoh: B-05" type="text"/>
+</div>
+<div class="col-span-2 pt-6 flex justify-end gap-4">
+<button class="px-6 py-2.5 rounded-lg font-h3 border border-outline text-on-surface-variant hover:bg-surface-container transition-colors" onclick="closeModal()" type="button">
+                        Batal
+                    </button>
+<button class="px-8 py-2.5 rounded-lg font-h3 bg-primary-container text-on-primary hover:bg-primary shadow-lg shadow-primary-container/20 transition-all" type="submit">
+                        Simpan Koleksi
+                    </button>
+</div>
+</form>
+</div>
+</div>
+<script>
+        function openModal() {
+            document.getElementById('addBookModal').classList.remove('hidden');
+            document.body.classList.add('overflow-hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('addBookModal').classList.add('hidden');
+            document.body.classList.remove('overflow-hidden');
+        }
+
+        // Close on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+    </script>
+</body></html>

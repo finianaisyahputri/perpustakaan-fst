@@ -1,0 +1,350 @@
+
+<!DOCTYPE html>
+
+<html class="light" lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Beranda | Fakultas Sains dan Teknologi</title>
+<!-- External CSS & Fonts -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Hubungkan ke file CSS eksternal -->
+<link href="berandapage.css" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "secondary-fixed": "#d8e2ff",
+                      "inverse-primary": "#bec6e0",
+                      "inverse-on-surface": "#eff1f3",
+                      "surface-container-highest": "#e0e3e5",
+                      "secondary-fixed-dim": "#adc6ff",
+                      "background": "#f7f9fb",
+                      "surface": "#f7f9fb",
+                      "inverse-surface": "#2d3133",
+                      "surface-bright": "#f7f9fb",
+                      "primary": "#000000",
+                      "on-error-container": "#93000a",
+                      "on-tertiary": "#ffffff",
+                      "on-secondary": "#ffffff",
+                      "surface-tint": "#565e74",
+                      "on-secondary-container": "#fefcff",
+                      "surface-dim": "#d8dadc",
+                      "primary-fixed": "#dae2fd",
+                      "on-tertiary-container": "#75859d",
+                      "on-background": "#191c1e",
+                      "on-primary-fixed-variant": "#3f465c",
+                      "surface-container-high": "#e6e8ea",
+                      "on-surface": "#191c1e",
+                      "error": "#ba1a1a",
+                      "outline": "#76777d",
+                      "surface-container-lowest": "#ffffff",
+                      "primary-fixed-dim": "#bec6e0",
+                      "on-surface-variant": "#45464d",
+                      "on-error": "#ffffff",
+                      "tertiary-fixed": "#d3e4fe",
+                      "on-tertiary-fixed": "#0b1c30",
+                      "on-primary": "#ffffff",
+                      "surface-variant": "#e0e3e5",
+                      "on-primary-container": "#7c839b",
+                      "tertiary": "#000000",
+                      "surface-container": "#eceef0",
+                      "outline-variant": "#c6c6cd",
+                      "tertiary-container": "#0b1c30",
+                      "on-secondary-fixed-variant": "#004395",
+                      "primary-container": "#131b2e",
+                      "error-container": "#ffdad6",
+                      "secondary-container": "#2170e4",
+                      "secondary": "#0058be",
+                      "on-primary-fixed": "#131b2e",
+                      "on-tertiary-fixed-variant": "#38485d",
+                      "surface-container-low": "#f2f4f6",
+                      "tertiary-fixed-dim": "#b7c8e1",
+                      "on-secondary-fixed": "#001a42"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "gutter": "24px",
+                      "lg": "24px",
+                      "md": "16px",
+                      "xl": "32px",
+                      "xs": "4px",
+                      "sm": "8px"
+              },
+              "fontFamily": {
+                      "body-lg": ["Inter"],
+                      "headline-lg-mobile": ["Inter"],
+                      "label-sm": ["Inter"],
+                      "body-md": ["Inter"],
+                      "headline-md": ["Inter"],
+                      "label-md": ["Inter"],
+                      "display-lg": ["Inter"],
+                      "headline-lg": ["Inter"]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-surface text-on-surface font-body-md overflow-x-hidden">
+<!-- TopNavBar -->
+<header class="bg-[#0A2947] border-b border-outline-variant dark:border-outline docked full-width top-0 z-50 sticky">
+  <div class="flex justify-between items-center px-6 py-md w-full">
+    
+    <div class="flex items-center gap-xl">
+      <div class="flex items-center gap-3 cursor-pointer transition-opacity active:opacity-70 mr-4">
+          <img src="logo-fst.png" class="h-14 w-auto object-contain">
+          <span class="text-headline-md font-headline-md font-bold text-white tracking-tight whitespace-nowrap">
+              Perpustakaan FST
+          </span>
+      </div>
+      
+      <div class="hidden md:flex items-center gap-lg">
+          <a href="berandapage.html" class="text-[#adc6ff] border-b-2 border-[#adc6ff] pb-1 font-bold transition-all duration-300">Beranda</a>
+          <a href="katalog.html" class="text-white hover:text-[#adc6ff] border-b-2 border-transparent hover:border-[#adc6ff] pb-1 font-medium transition-all duration-300">Katalog</a>
+          <a href="eresource.html" class="text-white hover:text-[#adc6ff] border-b-2 border-transparent hover:border-[#adc6ff] pb-1 font-medium transition-all duration-300">E-Resource</a>
+          <a href="panduan.html" class="text-white hover:text-[#adc6ff] border-b-2 border-transparent hover:border-[#adc6ff] pb-1 font-medium transition-all duration-300">Panduan</a>
+          
+          <div class="relative group">
+              <button class="text-white hover:text-[#adc6ff] border-b-2 border-transparent hover:border-[#adc6ff] pb-1 font-medium transition-all duration-300">Layanan ▾</button>
+              <div class="absolute left-0 mt-2 hidden group-hover:block bg-white rounded-xl shadow-xl border border-gray-200 overflow-hidden min-w-[220px] z-50">
+                  <a href="peminjaman.html" class="block px-4 py-3 hover:bg-blue-50 transition text-black">Peminjaman</a>
+                  <a href="riwayat-peminjaman.html" class="block px-4 py-3 hover:bg-blue-50 transition text-black">Riwayat Peminjaman</a>
+              </div>
+          </div>
+      </div>
+    </div> 
+
+    <div class="flex items-center gap-lg">
+        <button class="relative p-sm hover:bg-white/10 rounded-lg transition-all duration-200 active:scale-95">
+          <span class="material-symbols-outlined text-white" data-icon="notifications">notifications</span>
+          <span class="absolute top-1.5 right-1.5 w-2 h-2 bg-error rounded-full ring-2 ring-[#0A2947]"></span>
+        </button>
+        <div class="w-10 h-10 rounded-full overflow-hidden border border-outline-variant cursor-pointer active:scale-95 transition-transform">
+          <img alt="Profile Picture" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCLjZWO16wC4NMqNWvNYbaPfsN2s9zARDaTdjHFznJG-1Mx-9LWbFBNyAiJ6owYLV4DMqFHqpG79V2nX8d1fEmJOmHRbyMVIc5U467AAb14wimT-hd9XKlMwBtD2OpZJDLnLJO82bo7bEVGzHh62zDe1Gp2GBsfzcrrX5NQw6F09ukfQKotiEC7AZ-e8qDFVtvvhHxJVixqrI-oe-Qf3fkm6XFCAn4qFAOsSpqwxVHMNOityQtoQj79"/>
+        </div>
+    </div>
+  </div>
+</header>
+<main class="pt-6 pb-xxl px-margin-mobile md:px-lg max-w-container-max mx-auto space-y-xxl">
+<!-- Hero Section -->
+<section class="relative overflow-hidden rounded-xl bg-primary-container text-on-primary flex flex-col justify-center px-lg md:px-xl py-14 mb-12">
+<div class="absolute inset-0 opacity-20 pointer-events-none"></div>
+<div class="relative z-10 max-w-3xl space-y-4">
+<div>
+<span class="inline-block px-md py-sm bg-secondary-container text-white text-base font-bold rounded uppercase tracking-widest shadow-sm">
+                Perpustakaan Terpadu
+            </span>
+</div>
+<h1 class="text-3xl md:text-5xl font-bold leading-tight text-white">
+            Selamat Datang di Platform Digital Perpustakaan FST
+        </h1>
+<p class="text-body-lg font-body-lg text-slate-300 max-w-2xl">
+            Akses ribuan referensi ilmiah, jurnal, dan buku teks untuk mendukung riset dan inovasi akademik Anda.
+        </p>
+<div class="flex items-center gap-sm text-label-md font-label-md text-slate-300">
+<span class="material-symbols-outlined text-secondary-fixed-dim" data-icon="location_on">location_on</span>
+<span>Jl. Ir. H. Juanda No. 95, Cempaka Putih, Ciputat Timur, Tangerang Selatan</span>
+</div>
+<div class="pt-2">
+<a href="katalog.html"><button class="bg-secondary hover:bg-on-secondary-fixed-variant text-white font-label-md text-label-md px-xl py-md rounded-lg transition-all duration-200 shadow-sm flex items-center gap-sm group">
+                Mulai Menjelajah
+                <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform" data-icon="arrow_forward">arrow_forward</span>
+</button></a>
+</div>
+</div>
+</section>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-lg">
+<!-- Student Summary Dashboard -->
+<aside class="lg:col-span-4 space-y-lg">
+<div class="bg-surface-container-lowest border border-outline-variant p-lg rounded-xl shadow-sm">
+<div class="flex items-center justify-between mb-xl">
+<h2 class="text-headline-md font-headline-md text-primary">Ringkasan Mahasiswa</h2>
+<span class="material-symbols-outlined text-secondary" data-icon="account_circle">account_circle</span>
+</div>
+<div class="space-y-md">
+<!-- Borrowed Books -->
+<div class="p-md rounded-lg border border-outline-variant flex items-center gap-md bg-surface-container-low transition-colors hover:border-secondary">
+<div class="w-12 h-12 rounded-lg bg-secondary-fixed flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined" data-icon="auto_stories">auto_stories</span>
+</div>
+<div>
+<p class="text-label-sm font-label-sm text-on-surface-variant">Buku Dipinjam saat ini</p>
+<p class="text-headline-md font-headline-md text-primary">2 Buku</p>
+</div>
+</div>
+<!-- Fines -->
+<div class="p-md rounded-lg border border-outline-variant flex items-center gap-md bg-surface-container-low transition-colors hover:border-error">
+<div class="w-12 h-12 rounded-lg bg-error-container flex items-center justify-center text-error">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+</div>
+<div>
+<p class="text-label-sm font-label-sm text-on-surface-variant">Status Denda</p>
+<p class="text-headline-md font-headline-md text-primary">Rp 0</p>
+</div>
+</div>
+</div>
+<div class="mt-xl pt-lg border-t border-outline-variant">
+<a class="text-secondary text-label-md font-label-md flex items-center gap-xs hover:underline transition-all" href="#">
+                            Lihat Detail Peminjaman
+                            <span class="material-symbols-outlined text-sm" data-icon="open_in_new">open_in_new</span>
+</a>
+</div>
+</div>
+<!-- Bento-style Feature Card -->
+<div class="bg-primary-container p-lg rounded-xl text-white overflow-hidden relative group">
+<div class="relative z-10">
+<h3 class="text-headline-md font-headline-md mb-sm">E-Resource 24/7</h3>
+<p class="text-label-md font-label-md text-on-primary-container mb-md">Akses jurnal IEEE, ScienceDirect, dan ACM dari mana saja.</p>
+<a href="eresource.html"><button class="text-label-md font-label-md py-sm px-md bg-white/10 hover:bg-white/20 rounded-lg transition-all border border-white/20">Akses Portal</button></a>
+</div>
+<div class="absolute -right-4 -bottom-4 opacity-10 group-hover:scale-110 transition-transform duration-500">
+<span class="material-symbols-outlined text-[120px]" data-icon="language">language</span>
+</div>
+</div>
+</aside>
+<!-- Main Content Area: Stats and Featured -->
+<div class="lg:col-span-8 space-y-lg">
+<!-- Library Stats Section -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-lg">
+<div class="bg-surface-container-lowest border border-outline-variant p-lg rounded-xl hover:shadow-md transition-shadow group">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center mb-md group-hover:bg-secondary-fixed transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-secondary transition-colors" data-icon="library_books">library_books</span>
+</div>
+<p class="text-display-lg font-display-lg text-primary animate-count">15,000+</p>
+<p class="text-label-md font-label-md text-on-surface-variant">Judul Buku</p>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant p-lg rounded-xl hover:shadow-md transition-shadow group">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center mb-md group-hover:bg-secondary-fixed transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-secondary transition-colors" data-icon="group">group</span>
+</div>
+<p class="text-display-lg font-display-lg text-primary animate-count">2,500+</p>
+<p class="text-label-md font-label-md text-on-surface-variant">Anggota Aktif</p>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant p-lg rounded-xl hover:shadow-md transition-shadow group">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center mb-md group-hover:bg-secondary-fixed transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-secondary transition-colors" data-icon="support_agent">support_agent</span>
+</div>
+<p class="text-display-lg font-display-lg text-primary animate-count">8</p>
+<p class="text-label-md font-label-md text-on-surface-variant">Pustakawan</p>
+</div>
+</div>
+<!-- Featured Books Section -->
+<div class="space-y-md">
+<div class="flex items-center justify-between">
+<h2 class="text-headline-md font-headline-md text-primary">Rekomendasi Terpopuler</h2>
+<a class="text-secondary text-label-md font-label-md hover:underline" href="katalog.html">Lihat Semua</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<!-- Book Card 1 -->
+<a href="katalog.html"><div class="bg-white border border-outline-variant rounded-xl p-md flex gap-md group cursor-pointer hover:border-secondary transition-all">
+<div class="w-24 h-32 bg-surface-container-high rounded flex-shrink-0 overflow-hidden shadow-sm">
+<img alt="Book Cover 1" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuATUgn3zjjH_E2vuAygsOWyBx2AyYbuxgZwv_1nHK1jxLYNzjoOKW9Fezud-D-cumct-OSKe_007wfsMQgUtIZlliogAGTuamL2dlmSDtJRyiHuskt3oDJDYtHHFJuxvGk4Qpz1NcKE7bKE1cWtssZV07Hbro-qX5zvZj9KQpteD2cPrERvjRqbSjTHdpP7C2YvEhLS9qoD-FAaQqKFCkKeU6sdOcvUl9lla0sodaUuqdtg_DUHcHGR"/>
+</div>
+<div class="flex flex-col justify-between py-1 flex-grow">
+<div>
+<div class="flex justify-between items-start">
+<h3 class="text-label-md font-bold text-primary leading-tight line-clamp-2">Kalkulus Modern untuk Teknik dan Sains</h3>
+<span class="px-2 py-0.5 bg-green-100 text-green-800 text-[10px] font-bold rounded uppercase">Available</span>
+</div>
+<p class="text-label-sm font-label-sm text-on-surface-variant mt-1">Oleh: Dr. Ahmad Subagyo</p>
+</div>
+<div class="flex items-center gap-lg">
+<div class="flex items-center gap-xs text-[12px] text-outline">
+<span class="material-symbols-outlined text-sm" data-icon="calendar_today">calendar_today</span>
+<span>2023</span>
+</div>
+<div class="flex items-center gap-xs text-[12px] text-outline">
+<span class="material-symbols-outlined text-sm" data-icon="book">book</span>
+<span>540 Hal</span>
+</div>
+</div>
+</div>
+</div></a>
+<!-- Book Card 2 -->
+<a href="katalog.html"><div class="bg-white border border-outline-variant rounded-xl p-md flex gap-md group cursor-pointer hover:border-secondary transition-all">
+<div class="w-24 h-32 bg-surface-container-high rounded flex-shrink-0 overflow-hidden shadow-sm">
+<img alt="Book Cover 2" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDtTWxg1zmEKOBrdc23CoYbQXsm1h-CkUkEjzCpjw2Al27hgBip-gEXl2DTsrDl3DhGjlfHxvwgnhdqBJ_LCLk-kzHIBuRymhQiHyau9CrCKlBKjEZwQzSrUhhTn0N-j4f4LunaHehrzA8qIdIQ8NNvofVAIKzXuthfH9ayDdA2qmOKObU65GfgywRBkzReMaCdt7yQ9I-j9YqQ1bRDirmPjg0tE-zI-TQXdmhJ_p20Irw-PGTpPPEt"/>
+</div>
+<div class="flex flex-col justify-between py-1 flex-grow">
+<div>
+<div class="flex justify-between items-start">
+<h3 class="text-label-md font-bold text-primary leading-tight line-clamp-2">Artificial Intelligence: Konsep Dasar dan Terapan</h3>
+<span class="px-2 py-0.5 bg-green-100 text-green-800 text-[10px] font-bold rounded uppercase">Available</span>
+</div>
+<p class="text-label-sm font-label-sm text-on-surface-variant mt-1">Oleh: Prof. Siti Rahmawati</p>
+</div>
+<div class="flex items-center gap-lg">
+<div class="flex items-center gap-xs text-[12px] text-outline">
+<span class="material-symbols-outlined text-sm" data-icon="calendar_today">calendar_today</span>
+<span>2024</span>
+</div>
+<div class="flex items-center gap-xs text-[12px] text-outline">
+<span class="material-symbols-outlined text-sm" data-icon="book">book</span>
+<span>420 Hal</span>
+</div>
+</div>
+</div>
+</div></a>
+</div>
+</div>
+<!-- Latest News Segment -->
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-lg overflow-hidden">
+<h2 class="text-headline-md font-headline-md text-primary mb-lg">Informasi Terbaru</h2>
+<div class="space-y-md">
+<!-- Item Berita 1 -->
+<a href="katalog.html"><div class="flex items-start gap-md group cursor-pointer">
+<div class="w-12 h-12 bg-white rounded border border-outline-variant flex flex-col items-center justify-center text-primary group-hover:bg-secondary group-hover:text-white transition-colors">
+<span class="text-label-sm font-bold">12</span>
+<span class="text-[10px] uppercase">Okt</span>
+</div>
+<div class="border-b border-outline-variant pb-md flex-grow group-last:border-0">
+<h3 class="text-label-md font-bold group-hover:text-secondary transition-colors">Workshop Penulisan Jurnal Internasional Terindeks Scopus</h3>
+<p class="text-label-sm font-label-sm text-on-surface-variant line-clamp-1">Bertempat di Aula Utama FST, mulai pukul 09.00 WIB...</p>
+</div>
+</div></a>
+<!-- Item Berita 2 -->
+<a href="katalog.html"><div class="flex items-start gap-md group cursor-pointer">
+<div class="w-12 h-12 bg-white rounded border border-outline-variant flex flex-col items-center justify-center text-primary group-hover:bg-secondary group-hover:text-white transition-colors">
+<span class="text-label-sm font-bold">08</span>
+<span class="text-[10px] uppercase">Okt</span>
+</div>
+<div class="border-b border-outline-variant pb-md flex-grow group-last:border-0">
+<h3 class="text-label-md font-bold group-hover:text-secondary transition-colors">Penambahan Koleksi E-Book Tahun Akademik 2024/2025</h3>
+<p class="text-label-sm font-label-sm text-on-surface-variant line-clamp-1">Telah tersedia lebih dari 500 judul baru di kategori Teknik Informatika...</p>
+</div>
+</div></a>
+</div>
+</div> <!-- Penutup Informasi Terbaru -->
+</div> <!-- Penutup Kolom Kanan (lg:col-span-8) -->
+</div> <!-- Penutup Grid Utama (grid-cols-1) -->
+<!-- 🚨 DIV GANJALAN KHUSUS BIAR TIDAK NEMPEL LAGI 🚨 -->
+<div class="h-16 w-full clear-both"></div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-low dark:bg-surface-container-lowest border-t border-outline-variant dark:border-outline">
+<div class="flex flex-col md:flex-row justify-between items-center px-lg py-xl w-full max-w-container-max mx-auto gap-md">
+<div class="font-label-sm text-label-sm text-on-surface-variant">
+                © 2024 Fakultas Sains dan Teknologi. Hak cipta dilindungi undang-undang.
+            </div>
+<div class="flex flex-wrap justify-center gap-lg">
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:underline hover:text-secondary transition-all" href="#">Kebijakan Privasi</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:underline hover:text-secondary transition-all" href="#">Ketentuan Layanan</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:underline hover:text-secondary transition-all" href="#">Dukungan Perpustakaan</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:underline hover:text-secondary transition-all" href="#">Status Sistem</a>
+</div>
+</div>
+</footer>
+<!-- Hubungkan ke file JavaScript eksternal -->
+<script src="berandapage.js"></script>
+</body>
+</html>
+

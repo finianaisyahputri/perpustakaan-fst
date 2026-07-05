@@ -1,0 +1,25 @@
+/* Custom CSS Stylesheet */
+
+body { 
+    font-family: 'Inter', sans-serif; 
+}
+
+.material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+.segmented-control-bg {
+    background-color: #eceef0; /* surface-container */
+    border-radius: 9999px;
+    padding: 4px;
+}
+
+.segmented-pill {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.input-focus-ring:focus {
+    outline: none;
+    border-color: #0058be;
+    box-shadow: 0 0 0 3px rgba(0, 88, 190, 0.15);
+}

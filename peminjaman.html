@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+
+<html class="light" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Halaman Peminjaman - FST Unified Library</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "background": "#f7f9fb",
+                "surface-container-highest": "#e0e3e5",
+                "primary": "#000000",
+                "on-background": "#191c1e",
+                "outline-variant": "#c6c6cd",
+                "error": "#ba1a1a",
+                "surface-container-lowest": "#ffffff",
+                "on-tertiary-fixed-variant": "#38485d",
+                "on-secondary-fixed-variant": "#004395",
+                "tertiary": "#000000",
+                "surface-tint": "#565e74",
+                "surface-variant": "#e0e3e5",
+                "on-primary-fixed": "#131b2e",
+                "on-secondary-fixed": "#001a42",
+                "primary-container": "#131b2e",
+                "tertiary-fixed": "#d3e4fe",
+                "surface-container": "#eceef0",
+                "on-primary-fixed-variant": "#3f465c",
+                "inverse-primary": "#bec6e0",
+                "on-tertiary": "#ffffff",
+                "outline": "#76777d",
+                "surface-container-low": "#f2f4f6",
+                "primary-fixed-dim": "#bec6e0",
+                "on-error": "#ffffff",
+                "on-surface-variant": "#45464d",
+                "surface-bright": "#f7f9fb",
+                "error-container": "#ffdad6",
+                "on-primary": "#ffffff",
+                "on-tertiary-container": "#75859d",
+                "secondary-fixed": "#d8e2ff",
+                "inverse-on-surface": "#eff1f3",
+                "primary-fixed": "#dae2fd",
+                "inverse-surface": "#2d3133",
+                "surface": "#f7f9fb",
+                "surface-dim": "#d8dadc",
+                "secondary-container": "#2170e4",
+                "secondary-fixed-dim": "#adc6ff",
+                "secondary": "#0058be",
+                "on-error-container": "#93000a",
+                "tertiary-container": "#0b1c30",
+                "on-primary-container": "#7c839b",
+                "surface-container-high": "#e6e8ea",
+                "on-surface": "#191c1e",
+                "on-secondary-container": "#fefcff",
+                "on-tertiary-fixed": "#0b1c30",
+                "on-secondary": "#ffffff",
+                "tertiary-fixed-dim": "#b7c8e1"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.125rem",
+                "lg": "0.25rem",
+                "xl": "0.5rem",
+                "full": "0.75rem"
+            },
+            "spacing": {
+                "xs": "4px",
+                "sm": "8px",
+                "gutter": "24px",
+                "xxl": "48px",
+                "md": "16px",
+                "lg": "24px",
+                "unit": "4px",
+                "container-max": "1280px",
+                "xl": "32px",
+                "margin-mobile": "16px"
+            },
+            "fontFamily": {
+                "display-lg": ["Inter"],
+                "headline-md": ["Inter"],
+                "label-sm": ["Inter"],
+                "headline-lg-mobile": ["Inter"],
+                "label-md": ["Inter"],
+                "body-md": ["Inter"],
+                "headline-lg": ["Inter"],
+                "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+        .success-overlay {
+            display: none;
+            backdrop-filter: blur(8px);
+        }
+        .success-overlay.active {
+            display: flex;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="bg-[#0A2947] border-b border-outline-variant dark:border-outline docked full-width top-0 z-50 sticky">
+  <div class="flex justify-between items-center px-6 py-md w-full">
+    
+    <div class="flex items-center gap-xl">
+      <div class="flex items-center gap-3 cursor-pointer transition-opacity active:opacity-70 mr-4">
+          <img src="logo-fst.png" class="h-14 w-auto object-contain">
+          <span class="text-headline-md font-headline-md font-bold text-white tracking-tight whitespace-nowrap">
+              Perpustakaan FST
+          </span>
+      </div>
+      
+      <div class="hidden md:flex items-center gap-lg">
+          <a href="berandapage.html" class="text-white hover:text-[#adc6ff] border-b-2 border-transparent hover:border-[#adc6ff] pb-1 font-medium transition-all duration-300">Beranda</a>
+          <a href="katalog.html" class="text-white hover:text-[#adc6ff] border-b-2 border-transparent hover:border-[#adc6ff] pb-1 font-medium transition-all duration-300">Katalog</a>
+          <a href="eresource.html" class="text-white hover:text-[#adc6ff] border-b-2 border-transparent hover:border-[#adc6ff] pb-1 font-medium transition-all duration-300">E-Resource</a>
+          <a href="panduan.html" class="text-white hover:text-[#adc6ff] border-b-2 border-transparent hover:border-[#adc6ff] pb-1 font-medium transition-all duration-300">Panduan</a>
+          
+          <div class="relative group">
+              <button class="text-[#adc6ff] border-b-2 border-[#adc6ff] pb-1 font-bold transition-all duration-300">Layanan ▾</button>
+              <div class="absolute left-0 mt-2 hidden group-hover:block bg-white rounded-xl shadow-xl border border-gray-200 overflow-hidden min-w-[220px] z-50">
+                  <a href="peminjaman.html" class="block px-4 py-3 hover:bg-blue-50 transition text-black">Peminjaman</a>
+                  <a href="riwayat-peminjaman.html" class="block px-4 py-3 hover:bg-blue-50 transition text-black">Riwayat Peminjaman</a>
+              </div>
+          </div>
+      </div>
+    </div> 
+
+    <div class="flex items-center gap-lg">
+        <a href="peminjaman.html" class="relative p-sm hover:bg-white/10 rounded-lg transition-all duration-200 active:scale-95" title="Tas Pinjaman">
+          <span class="material-symbols-outlined text-white" data-icon="backpack">backpack</span>
+          <span class="absolute top-1 right-1 flex h-4 w-4 items-center justify-center rounded-full bg-secondary text-[10px] font-bold text-white ring-2 ring-[#0A2947]">3</span>
+        </a>
+
+        <button class="relative p-sm hover:bg-white/10 rounded-lg transition-all duration-200 active:scale-95">
+          <span class="material-symbols-outlined text-white" data-icon="notifications">notifications</span>
+          <span class="absolute top-1.5 right-1.5 w-2 h-2 bg-error rounded-full ring-2 ring-[#0A2947]"></span>
+        </button>
+
+        <div class="w-10 h-10 rounded-full overflow-hidden border border-outline-variant cursor-pointer active:scale-95 transition-transform">
+          <img alt="Profile Picture" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCLjZWO16wC4NMqNWvNYbaPfsN2s9zARDaTdjHFznJG-1Mx-9LWbFBNyAiJ6owYLV4DMqFHqpG79V2nX8d1fEmJOmHRbyMVIc5U467AAb14wimT-hd9XKlMwBtD2OpZJDLnLJO82bo7bEVGzHh62zDe1Gp2GBsfzcrrX5NQw6F09ukfQKotiEC7AZ-e8qDFVtvvhHxJVixqrI-oe-Qf3fkm6XFCAn4qFAOsSpqwxVHMNOityQtoQj79"/>
+        </div>
+    </div>
+  </div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-grow max-w-container-max mx-auto w-full px-lg py-xl">
+<div class="flex flex-col md:flex-row gap-lg">
+<!-- Left Column: Daftar Buku -->
+<section class="flex-1 space-y-lg">
+<div class="flex justify-between items-center">
+<h2 class="text-headline-lg font-headline-lg text-primary">Daftar Peminjaman</h2>
+<span class="text-label-md font-label-md text-on-surface-variant bg-surface-container px-md py-xs rounded-lg"> Buku Terpilih</span>
+</div>
+<div class="grid grid-cols-1 gap-md">
+<!-- Resource Card 1 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-md flex gap-md items-start group hover:border-secondary transition-all">
+<div class="w-24 h-32 flex-shrink-0 bg-surface-container rounded overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A book cover titled 'Advanced Engineering Mathematics' with sophisticated abstract geometric patterns in shades of blue and silver. The design is modern, professional, and suggests high-level academic content, fitting for a prestigious university library's science and technology collection." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJAVkiR1Y5ca1M9N0K3peGsdrM2DicZ5n7lchaqVk0q27vj0YUq4RtxNfpkeEKIedO33QiBtzkv3rKtMdoCE_IraZiC-Mqy7Mp501ZvBIJ36RUTDKtIVdL4BrhIh6Yfxw2NXMgySND6HmHj0z_UCiI27oxeGe6z0xYf_jiYt2MbQzzZddm0fxqjVMiK8ogekgqZdoZRz_WKvqOHaruQ5PWd17n59F0kHK5oWzqO8sG55HYkm3wOE7J"/>
+</div>
+<div class="flex-grow space-y-sm">
+<div class="flex justify-between">
+<h3 class="font-headline-md text-label-md font-bold text-primary">Advanced Engineering Mathematics</h3>
+<span class="text-label-sm font-label-sm text-[#166534] bg-[#dcfce7] px-sm py-1 rounded">Tersedia</span>
+</div>
+<p class="text-body-md text-on-surface-variant text-sm">Oleh: Erwin Kreyszig</p>
+<div class="flex items-center gap-sm text-label-sm font-label-sm text-outline">
+<span class="material-symbols-outlined text-[16px]">book</span>
+<span>ISBN: 978-1119455929</span>
+</div>
+<button class="text-error text-label-sm font-label-sm hover:underline mt-sm">Hapus dari daftar</button>
+</div>
+</div>
+<!-- Resource Card 2 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-md flex gap-md items-start group hover:border-secondary transition-all">
+<div class="w-24 h-32 flex-shrink-0 bg-surface-container rounded overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="The cover of a textbook titled 'Artificial Intelligence: A Modern Approach' featuring a stylized robotic hand and organic data visualizations. The aesthetic is clean and futuristic, using a corporate blue and white color scheme that aligns with a high-tech academic faculty." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtcnr9ofCGIVD4cmgL543zHIirwwWEwqBFuHDacAqUGskE3Rz6xRwb7xRRMUkuVrKAToch81K1ZbvSB-LTdamj6-S1xbdI4EN0RxH8JS3cSIvqyroeCV9VK1DlWLXflKS7uFKgt8zTAj0fyOxtDGm7F1N1JxIcsmXPwZiClwrJzgq8EkXD6rhYcc1F93dG8lCKxrPgPOkRIdAr4BdLbhM_BbBPJYmU8vF706JunTMc_pcs4SjYDwOj"/>
+</div>
+<div class="flex-grow space-y-sm">
+<div class="flex justify-between">
+<h3 class="font-headline-md text-label-md font-bold text-primary">Artificial Intelligence: A Modern Approach</h3>
+<span class="text-label-sm font-label-sm text-[#166534] bg-[#dcfce7] px-sm py-1 rounded">Tersedia</span>
+</div>
+<p class="text-body-md text-on-surface-variant text-sm">Oleh: Stuart Russell &amp; Peter Norvig</p>
+<div class="flex items-center gap-sm text-label-sm font-label-sm text-outline">
+<span class="material-symbols-outlined text-[16px]">book</span>
+<span>ISBN: 978-0134610993</span>
+</div>
+<button class="text-error text-label-sm font-label-sm hover:underline mt-sm">Hapus dari daftar</button>
+</div>
+</div>
+<!-- Resource Card 3 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-md flex gap-md items-start group hover:border-secondary transition-all">
+<div class="w-24 h-32 flex-shrink-0 bg-surface-container rounded overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A textbook titled 'Physics for Scientists and Engineers' with a striking image of a high-speed particle collision diagram. The cover has a deep navy blue background with vibrant neon blue and orange accents, conveying a sense of intellectual depth and advanced scientific study." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAFN11BRlsO0Gjl_COAr6dP_xhjqfyF80w14xmM0oCcoXOJqX7u69g9LjAiGfb-yWaGyM-Sj69o4xrxz9Y4DUA4W5PZuUeI0nsgRSCd9SIodSQ8lOWqeAGIGO0QCDexMFJqRTLs_zGVTTUPvhG2JNTTqkVc4YGuCf4DtYfIdJKSrZztwK0wimBWcMQSarfELlpp1wIeCt7LXQEy6Mh-HCJHJtQ9npcfChjeLXzA_IWsGSUjCmE0vVcK"/>
+</div>
+<div class="flex-grow space-y-sm">
+<div class="flex justify-between">
+<h3 class="font-headline-md text-label-md font-bold text-primary">Physics for Scientists and Engineers</h3>
+<span class="text-label-sm font-label-sm text-[#166534] bg-[#dcfce7] px-sm py-1 rounded">Tersedia</span>
+</div>
+<p class="text-body-md text-on-surface-variant text-sm">Oleh: Raymond A. Serway</p>
+<div class="flex items-center gap-sm text-label-sm font-label-sm text-outline">
+<span class="material-symbols-outlined text-[16px]">book</span>
+<span>ISBN: 978-1337553278</span>
+</div>
+<button class="text-error text-label-sm font-label-sm hover:underline mt-sm">Hapus dari daftar</button>
+</div>
+</div>
+</div>
+<button class="w-full border-2 border-dashed border-outline-variant rounded-lg py-lg flex flex-col items-center justify-center text-on-surface-variant hover:border-secondary hover:text-secondary transition-all group">
+<span class="material-symbols-outlined text-4xl mb-sm group-hover:scale-110 transition-transform">add_circle</span>
+<span class="font-label-md">Tambah Buku dari Katalog</span>
+</button>
+</section>
+<!-- Right Column: Form Reservasi -->
+<section class="w-full md:w-[400px]">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-lg sticky top-24 shadow-sm">
+<h2 class="text-headline-md font-headline-md text-primary mb-lg">Form Reservasi</h2>
+<form class="space-y-md" id="reservationForm">
+<!-- Role Selector -->
+<div class="space-y-xs">
+<label class="text-label-md font-label-md text-on-surface">Tipe Peminjam</label>
+<div class="bg-surface-container p-1 rounded-lg flex gap-1">
+<button class="flex-1 py-sm px-md rounded-md bg-white shadow-sm text-label-md font-label-md text-secondary transition-all" type="button">Mahasiswa</button>
+<button class="flex-1 py-sm px-md rounded-md text-label-md font-label-md text-on-surface-variant hover:bg-white/50 transition-all" type="button">Dosen</button>
+<button class="flex-1 py-sm px-md rounded-md text-label-md font-label-md text-on-surface-variant hover:bg-white/50 transition-all" type="button">Tamu</button>
+</div>
+</div>
+<!-- Name Input -->
+<div class="space-y-xs">
+<label class="text-label-md font-label-md text-on-surface" for="name">Nama Lengkap</label>
+<input class="w-full border border-outline-variant rounded-lg px-md py-sm focus:ring-2 focus:ring-secondary/20 focus:border-secondary outline-none transition-all placeholder:text-outline-variant" id="name" placeholder="Masukkan nama" type="text"/>
+</div>
+<!-- NIM Input -->
+<div class="space-y-xs">
+<label class="text-label-md font-label-md text-on-surface" for="nim">NIM / NIDN</label>
+<input class="w-full border border-outline-variant rounded-lg px-md py-sm focus:ring-2 focus:ring-secondary/20 focus:border-secondary outline-none transition-all placeholder:text-outline-variant" id="nim" placeholder="Contoh: 112109000001" type="text"/>
+</div>
+<!-- Department Input -->
+<div class="space-y-xs">
+<label class="text-label-md font-label-md text-on-surface" for="dept">Program Studi</label>
+<select class="w-full border border-outline-variant rounded-lg px-md py-sm focus:ring-2 focus:ring-secondary/20 focus:border-secondary outline-none transition-all bg-white" id="dept">
+<option disabled="" selected="" value="">Pilih Program Studi</option>
+<option>Teknik Informatika</option>
+<option>Sistem Informasi</option>
+<option>Matematika</option>
+<option>Fisika</option>
+<option>Kimia</option>
+<option>Biologi</option>
+</select>
+</div>
+<!-- Datepicker -->
+<div class="space-y-xs">
+<label class="text-label-md font-label-md text-on-surface" for="pickupDate">Tanggal Pengambilan</label>
+<div class="relative">
+<input class="w-full border border-outline-variant rounded-lg px-md py-sm focus:ring-2 focus:ring-secondary/20 focus:border-secondary outline-none transition-all" id="pickupDate" type="date"/>
+</div>
+<p class="text-[10px] text-on-surface-variant">*Batas pengambilan maksimal 3 hari sejak reservasi.</p>
+</div>
+<div class="pt-lg">
+<button class="w-full bg-secondary text-white font-label-md py-md rounded-lg hover:bg-on-secondary-fixed-variant transition-all flex items-center justify-center gap-sm shadow-md" id="confirmBtn" type="submit">
+<span>Konfirmasi Booking</span> 
+<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</button>
+</div>
+</form>
+</div>
+</section>
+</div>
+</main>
+<!-- Success State Modal Overlay -->
+<div class="success-overlay fixed inset-0 z-[100] bg-black/40 items-center justify-center p-lg" id="successOverlay">
+<div class="bg-white rounded-xl max-w-md w-full p-xxl text-center space-y-lg shadow-2xl scale-95 transition-transform duration-300" id="successModal">
+<div class="w-20 h-20 bg-[#dcfce7] rounded-full flex items-center justify-center mx-auto mb-xl">
+<span class="material-symbols-outlined text-[#166534] text-5xl">check_circle</span>
+</div>
+<h2 class="text-headline-lg font-headline-lg text-primary">Reservasi Berhasil!</h2>
+<p class="text-body-md text-on-surface-variant">
+                Permintaan peminjaman Anda telah terdaftar. Silakan ambil buku di loket sirkulasi sebelum tanggal <strong>24 Mei 2024</strong>.
+            </p>
+<div class="bg-surface-container p-md rounded-lg text-left space-y-sm">
+<div class="flex justify-between text-label-sm font-label-sm">
+<span class="text-on-surface-variant">Kode Booking:</span>
+<span class="font-bold text-secondary">LIB-FST-99218</span>
+</div>
+<div class="flex justify-between text-label-sm font-label-sm">
+<span class="text-on-surface-variant">Jumlah Buku:</span>
+<span class="font-bold">3 Judul</span>
+</div>
+</div>
+<div class="pt-md">
+<button class="w-full border-2 border-secondary text-secondary font-label-md py-sm rounded-lg hover:bg-secondary hover:text-white transition-all" onclick="closeSuccess()">
+                    Selesai
+                </button>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<footer class="bg-surface-container-low dark:bg-surface-container-lowest border-t border-outline-variant dark:border-outline">
+<div class="flex flex-col md:flex-row justify-between items-center px-lg py-xl w-full max-w-container-max mx-auto gap-md">
+<div class="font-label-sm text-label-sm text-on-surface-variant">
+                © 2024 Fakultas Sains dan Teknologi. Hak cipta dilindungi undang-undang.
+            </div>
+<div class="flex flex-wrap justify-center gap-lg">
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:underline hover:text-secondary transition-all" href="#">Kebijakan Privasi</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:underline hover:text-secondary transition-all" href="#">Ketentuan Layanan</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:underline hover:text-secondary transition-all" href="#">Dukungan Perpustakaan</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:underline hover:text-secondary transition-all" href="#">Status Sistem</a>
+</div>
+</div>
+</footer>
+<script>
+        const reservationForm = document.getElementById('reservationForm');
+        const successOverlay = document.getElementById('successOverlay');
+        const successModal = document.getElementById('successModal');
+        const confirmBtn = document.getElementById('confirmBtn');
+
+        reservationForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Basic validation check
+            const inputs = reservationForm.querySelectorAll('input, select');
+            let isValid = true;
+            inputs.forEach(input => {
+                if (!input.value) {
+                    input.classList.add('border-error');
+                    isValid = false;
+                } else {
+                    input.classList.remove('border-error');
+                }
+            });
+
+            if (isValid) {
+                // Button loading state
+                confirmBtn.innerHTML = `
+                    <svg class="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    </svg>
+                    <span>Memproses...</span>
+                `;
+                confirmBtn.disabled = true;
+
+                // Simulate processing
+                setTimeout(() => {
+                    successOverlay.classList.add('active');
+                    setTimeout(() => {
+                        successModal.classList.remove('scale-95');
+                        successModal.classList.add('scale-100');
+                    }, 10);
+                }, 1500);
+            }
+        });
+
+function closeSuccess() {
+    successModal.classList.remove('scale-100');
+    successModal.classList.add('scale-95');
+    setTimeout(() => {
+        successOverlay.classList.remove('active');
+        // Reset button
+        confirmBtn.innerHTML = `
+            <span>Konfirmasi Booking</span>
+            <span class="material-symbols-outlined text-[20px]">chevron_right</span>
+        `;
+        confirmBtn.disabled = false;
+        reservationForm.reset();
+
+        // Tambahkan baris ini untuk melakukan redirect
+        window.location.href = "riwayat-peminjaman.html"; 
+    }, 200);
+}
+
+        // Tipe Peminjam Toggle Logic
+        const roleButtons = document.querySelectorAll('.bg-surface-container button');
+        roleButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                roleButtons.forEach(b => {
+                    b.classList.remove('bg-white', 'shadow-sm', 'text-secondary');
+                    b.classList.add('text-on-surface-variant');
+                });
+                btn.classList.add('bg-white', 'shadow-sm', 'text-secondary');
+                btn.classList.remove('text-on-surface-variant');
+            });
+        });
+    </script>
+</body></html>

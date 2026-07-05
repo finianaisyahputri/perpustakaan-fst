@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Laporan Peminjaman Bulanan - Perpustakaan FST</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #faf9fc;
+        }
+        .sidebar-active-indicator {
+            border-left: 4px solid #93bdff;
+        }
+        /* Custom scrollbar for data tables */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #c3c6ce;
+            border-radius: 10px;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "primary-container": "#0a2947",
+                      "primary-fixed": "#d2e4ff",
+                      "on-secondary-container": "#194b86",
+                      "secondary": "#325f9b",
+                      "secondary-fixed": "#d5e3ff",
+                      "on-primary-fixed": "#001c37",
+                      "inverse-on-surface": "#f1f0f3",
+                      "on-tertiary-fixed": "#0b1c30",
+                      "secondary-fixed-dim": "#a7c8ff",
+                      "on-primary-fixed-variant": "#2e4868",
+                      "inverse-primary": "#aec8ee",
+                      "tertiary-container": "#19293d",
+                      "error-container": "#ffdad6",
+                      "on-surface": "#1a1c1e",
+                      "on-secondary-fixed": "#001c3b",
+                      "surface-bright": "#faf9fc",
+                      "surface-container-highest": "#e3e2e5",
+                      "surface-container": "#efedf0",
+                      "outline-variant": "#c3c6ce",
+                      "on-primary-container": "#7791b4",
+                      "surface-tint": "#466081",
+                      "on-tertiary": "#ffffff",
+                      "on-error": "#ffffff",
+                      "tertiary-fixed": "#d3e4fe",
+                      "on-background": "#1a1c1e",
+                      "primary": "#00142a",
+                      "error": "#ba1a1a",
+                      "on-secondary-fixed-variant": "#124782",
+                      "secondary-container": "#93bdff",
+                      "tertiary-fixed-dim": "#b7c8e1",
+                      "on-surface-variant": "#43474d",
+                      "surface-dim": "#dad9dc",
+                      "surface": "#faf9fc",
+                      "surface-container-low": "#f4f3f6",
+                      "on-primary": "#ffffff",
+                      "inverse-surface": "#2f3033",
+                      "surface-container-lowest": "#ffffff",
+                      "on-tertiary-container": "#8090a8",
+                      "on-secondary": "#ffffff",
+                      "tertiary": "#031427",
+                      "on-error-container": "#93000a",
+                      "background": "#faf9fc",
+                      "outline": "#74777e",
+                      "on-tertiary-fixed-variant": "#38485d",
+                      "primary-fixed-dim": "#aec8ee",
+                      "surface-variant": "#e3e2e5",
+                      "surface-container-high": "#e9e8eb"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "container-padding": "2rem",
+                      "stack-sm": "0.5rem",
+                      "sidebar-width": "260px",
+                      "grid-gutter": "1.5rem",
+                      "stack-md": "1rem",
+                      "stack-lg": "1.5rem"
+              },
+              "fontFamily": {
+                      "body-md": ["Inter"],
+                      "body-sm": ["Inter"],
+                      "h3": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "h2": ["Inter"],
+                      "stats-number": ["Inter"],
+                      "label-md": ["Inter"],
+                      "h1": ["Inter"]
+              },
+              "fontSize": {
+                      "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                      "h3": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                      "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "h2": ["20px", {"lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "stats-number": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                      "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "h1": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background antialiased flex">
+<!-- Sidebar Section -->
+<aside class="fixed left-0 top-0 h-full w-[260px] bg-primary-container flex flex-col py-6 border-r border-outline-variant">
+<!-- Brand Header -->
+<div class="px-6 mb-10">
+<h2 class="font-h2 text-h2 font-bold text-on-primary">Perpustakaan FST</h2>
+<p class="font-label-md text-label-md text-on-primary-container tracking-wider mt-1 uppercase">Admin Console</p>
+</div>
+<!-- Navigation Links -->
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-on-primary-container font-medium hover:bg-primary hover:text-on-primary-fixed transition-colors duration-200 ease-in-out"
+   href="adminberanda.html">
+    <span class="material-symbols-outlined">dashboard</span>
+    <span class="font-label-md text-label-md">Beranda</span>
+</a>
+
+<!-- Katalog -->
+<a class="flex items-center gap-3 px-4 py-3 text-on-primary-container font-medium hover:bg-primary hover:text-on-primary-fixed transition-colors duration-200 ease-in-out"
+   href="adminkatalog.html">
+    <span class="material-symbols-outlined">menu_book</span>
+    <span class="font-label-md text-label-md">Katalog</span>
+</a>
+
+<!-- Sirkulasi -->
+<a class="flex items-center gap-3 px-4 py-3 text-on-primary-container font-medium hover:bg-primary hover:text-on-primary-fixed transition-colors duration-200 ease-in-out"
+   href="adminsirkulasi.html">
+    <span class="material-symbols-outlined">autorenew</span>
+    <span class="font-label-md text-label-md">Sirkulasi</span>
+</a>
+
+<!-- Manajemen Anggota -->
+<a class="flex items-center gap-3 px-4 py-3 text-on-primary-container font-medium hover:bg-primary hover:text-on-primary-fixed transition-colors duration-200 ease-in-out"
+   href="adminmanajemen.html">
+    <span class="material-symbols-outlined">group</span>
+    <span class="font-label-md text-label-md">Manajemen Anggota</span>
+</a>
+
+<!-- Laporan -->
+<a class="flex items-center gap-3 px-4 py-3 text-on-primary font-bold border-l-4 border-secondary-container bg-primary-container transition-colors duration-200 ease-in-out"
+   href="adminlaporan.html">
+    <span class="material-symbols-outlined">assessment</span>
+    <span class="font-label-md text-label-md">Laporan</span>
+</a>
+</nav>
+<!-- Sidebar Footer -->
+<div class="px-6 pt-6 border-t border-on-primary-container/20">
+<a class="flex items-center py-2 text-on-primary-container hover:text-on-primary transition-colors mb-4" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="account_circle">account_circle</span>
+<span class="font-label-md text-label-md">Profil Pustakawan</span>
+</a>
+<a class="flex items-center py-2 text-error-container hover:text-error transition-colors" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="logout">logout</span>
+<span class="font-label-md text-label-md">Keluar</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 ml-[260px] min-h-screen">
+<!-- Top App Bar -->
+<header class="fixed top-0 right-0 w-[calc(100%-260px)] h-16 bg-surface border-b border-outline-variant flex justify-between items-center px-8 z-10">
+<div class="flex items-center bg-surface-container-low px-4 py-2 rounded-lg w-96 border border-outline-variant focus-within:border-primary-container transition-all">
+<span class="material-symbols-outlined text-on-surface-variant mr-2" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-sm w-full" placeholder="Cari laporan atau data..." type="text"/>
+</div>
+<div class="flex items-center space-x-6">
+<button class="text-on-surface-variant hover:text-secondary-container transition-colors scale-95 active:opacity-80">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-secondary-container transition-colors scale-95 active:opacity-80">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a female librarian in her 40s, wearing formal attire, with a warm and organized academic office background. The lighting is bright and clear, reflecting an authoritative yet welcoming institutional environment. High-quality corporate photography style with soft bokeh effect." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA2oNHClL0LQZwx58LMF2j8pv5ODELhe29uGs9-vs9kMqa1x27IqPuq_EN6v42e6EAzq4YnuB0Rphwse3IiXloEcD5uxyRK_D_5RAeOPqXk9S7HOX0zUnJ_jYfn8Xxu4u-V1v7YA_SuQuZFz8iOQbTCSN14otDOthh_GuCoG7s8meCsTV4uYTSHmP3TgbEQqNRE5Fk-qlvib_N23Jvgg63kitjeBQ-IBd-87_oFiPQDVRlb3sd1aKjP"/>
+</div>
+</div>
+</header>
+<!-- Content Area -->
+<div class="pt-24 px-8 pb-12">
+<!-- Header & Actions Row -->
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+<div>
+<nav class="flex items-center text-on-surface-variant text-label-md mb-2">
+<a class="hover:text-primary" href="#">Laporan</a>
+<span class="mx-2">/</span>
+<span class="text-on-surface">Laporan Peminjaman Bulanan</span>
+</nav>
+<h1 class="font-h1 text-h1 text-primary-container">Laporan Peminjaman Bulanan</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Ringkasan statistik sirkulasi buku per bulan untuk tahun akademik berjalan.</p>
+</div>
+<div class="flex items-center gap-3">
+<button class="flex items-center px-4 py-2 bg-surface-container-high text-on-surface-variant border border-outline-variant rounded-lg font-label-md hover:bg-surface-container-highest transition-all scale-95 active:opacity-80">
+<span class="material-symbols-outlined mr-2 text-[18px]" data-icon="description">description</span>
+                        Ekspor ke Excel
+                    </button>
+<button class="flex items-center px-4 py-2 bg-primary-container text-on-primary rounded-lg font-label-md hover:bg-secondary transition-all scale-95 active:opacity-80 shadow-sm">
+<span class="material-symbols-outlined mr-2 text-[18px]" data-icon="picture_as_pdf">picture_as_pdf</span>
+                        Ekspor ke PDF
+                    </button>
+</div>
+</div>
+<!-- Dashboard Style Metrics -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+<div class="bg-surface-container-lowest p-6 border border-outline-variant rounded-xl flex items-center shadow-sm">
+<div class="p-3 bg-blue-50 text-secondary rounded-full mr-4">
+<span class="material-symbols-outlined" data-icon="outbound">outbound</span>
+</div>
+<div>
+<p class="text-label-md text-on-surface-variant uppercase tracking-wide">Total Pinjam</p>
+<h3 class="font-stats-number text-stats-number text-primary-container">1,284</h3>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 border border-outline-variant rounded-xl flex items-center shadow-sm">
+<div class="p-3 bg-green-50 text-emerald-700 rounded-full mr-4">
+<span class="material-symbols-outlined" data-icon="keyboard_return">keyboard_return</span>
+</div>
+<div>
+<p class="text-label-md text-on-surface-variant uppercase tracking-wide">Total Kembali</p>
+<h3 class="font-stats-number text-stats-number text-primary-container">1,156</h3>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 border border-outline-variant rounded-xl flex items-center shadow-sm">
+<div class="p-3 bg-amber-50 text-amber-700 rounded-full mr-4">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+</div>
+<div>
+<p class="text-label-md text-on-surface-variant uppercase tracking-wide">Masih Dipinjam</p>
+<h3 class="font-stats-number text-stats-number text-primary-container">128</h3>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 border border-outline-variant rounded-xl flex items-center shadow-sm">
+<div class="p-3 bg-red-50 text-error rounded-full mr-4">
+<span class="material-symbols-outlined" data-icon="warning">warning</span>
+</div>
+<div>
+<p class="text-label-md text-on-surface-variant uppercase tracking-wide">Terlambat</p>
+<h3 class="font-stats-number text-stats-number text-error">42</h3>
+</div>
+</div>
+</div>
+<!-- Main Data Table Section -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm overflow-hidden">
+<!-- Table Controls -->
+<div class="p-4 border-b border-outline-variant flex items-center justify-between bg-surface-container-low">
+<div class="flex items-center gap-4">
+<div class="flex items-center bg-white border border-outline-variant rounded-lg px-3 py-1.5 focus-within:border-secondary transition-all shadow-sm">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant mr-2" data-icon="calendar_today">calendar_today</span>
+<input class="border-none p-0 text-body-sm focus:ring-0 text-on-surface-variant" type="month" value="2023-01"/>
+<span class="mx-2 text-on-surface-variant text-body-sm">s/d</span>
+<input class="border-none p-0 text-body-sm focus:ring-0 text-on-surface-variant" type="month" value="2023-12"/>
+</div>
+<button class="bg-secondary text-on-primary px-4 py-1.5 rounded-lg font-label-md hover:bg-secondary-container transition-all">Filter</button>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-body-sm text-on-surface-variant">Urutkan:</span>
+<select class="bg-white border border-outline-variant rounded-lg text-body-sm py-1.5 px-3 focus:ring-primary-container">
+<option>Bulan Terbaru</option>
+<option>Volume Tertinggi</option>
+</select>
+</div>
+</div>
+<!-- Table Content -->
+<div class="overflow-x-auto custom-scrollbar">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-high border-b border-outline-variant">
+<th class="px-6 py-4 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Bulan</th>
+<th class="px-6 py-4 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Peminjaman</th>
+<th class="px-6 py-4 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Pengembalian</th>
+<th class="px-6 py-4 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Tingkat Sirkulasi</th>
+<th class="px-6 py-4 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Denda Terkumpul</th>
+<th class="px-6 py-4 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider text-right">Aksi</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-6 py-4 font-body-md text-primary-container font-semibold">Desember 2023</td>
+<td class="px-6 py-4 font-body-md text-on-surface">142</td>
+<td class="px-6 py-4 font-body-md text-on-surface">138</td>
+<td class="px-6 py-4">
+<div class="flex items-center">
+<div class="w-16 h-2 bg-outline-variant rounded-full mr-3 overflow-hidden">
+<div class="h-full bg-secondary w-[97%]"></div>
+</div>
+<span class="font-body-sm text-on-surface-variant">97%</span>
+</div>
+</td>
+<td class="px-6 py-4 font-body-md text-on-surface">Rp 450.000</td>
+<td class="px-6 py-4 text-right">
+<button class="text-secondary hover:text-primary-container font-label-md">Detail</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-6 py-4 font-body-md text-primary-container font-semibold">November 2023</td>
+<td class="px-6 py-4 font-body-md text-on-surface">210</td>
+<td class="px-6 py-4 font-body-md text-on-surface">195</td>
+<td class="px-6 py-4">
+<div class="flex items-center">
+<div class="w-16 h-2 bg-outline-variant rounded-full mr-3 overflow-hidden">
+<div class="h-full bg-secondary w-[92%]"></div>
+</div>
+<span class="font-body-sm text-on-surface-variant">92%</span>
+</div>
+</td>
+<td class="px-6 py-4 font-body-md text-on-surface">Rp 620.000</td>
+<td class="px-6 py-4 text-right">
+<button class="text-secondary hover:text-primary-container font-label-md">Detail</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-6 py-4 font-body-md text-primary-container font-semibold">Oktober 2023</td>
+<td class="px-6 py-4 font-body-md text-on-surface">188</td>
+<td class="px-6 py-4 font-body-md text-on-surface">180</td>
+<td class="px-6 py-4">
+<div class="flex items-center">
+<div class="w-16 h-2 bg-outline-variant rounded-full mr-3 overflow-hidden">
+<div class="h-full bg-secondary w-[95%]"></div>
+</div>
+<span class="font-body-sm text-on-surface-variant">95%</span>
+</div>
+</td>
+<td class="px-6 py-4 font-body-md text-on-surface">Rp 315.000</td>
+<td class="px-6 py-4 text-right">
+<button class="text-secondary hover:text-primary-container font-label-md">Detail</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-6 py-4 font-body-md text-primary-container font-semibold">September 2023</td>
+<td class="px-6 py-4 font-body-md text-on-surface">165</td>
+<td class="px-6 py-4 font-body-md text-on-surface">162</td>
+<td class="px-6 py-4">
+<div class="flex items-center">
+<div class="w-16 h-2 bg-outline-variant rounded-full mr-3 overflow-hidden">
+<div class="h-full bg-secondary w-[98%]"></div>
+</div>
+<span class="font-body-sm text-on-surface-variant">98%</span>
+</div>
+</td>
+<td class="px-6 py-4 font-body-md text-on-surface">Rp 120.000</td>
+<td class="px-6 py-4 text-right">
+<button class="text-secondary hover:text-primary-container font-label-md">Detail</button>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-6 py-4 font-body-md text-primary-container font-semibold">Agustus 2023</td>
+<td class="px-6 py-4 font-body-md text-on-surface">98</td>
+<td class="px-6 py-4 font-body-md text-on-surface">90</td>
+<td class="px-6 py-4">
+<div class="flex items-center">
+<div class="w-16 h-2 bg-outline-variant rounded-full mr-3 overflow-hidden">
+<div class="h-full bg-secondary w-[91%]"></div>
+</div>
+<span class="font-body-sm text-on-surface-variant">91%</span>
+</div>
+</td>
+<td class="px-6 py-4 font-body-md text-on-surface">Rp 50.000</td>
+<td class="px-6 py-4 text-right">
+<button class="text-secondary hover:text-primary-container font-label-md">Detail</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="p-4 border-t border-outline-variant flex items-center justify-between bg-surface-container-low">
+<p class="text-body-sm text-on-surface-variant">Menampilkan 1-5 dari 12 bulan</p>
+<div class="flex gap-2">
+<button class="p-2 border border-outline-variant rounded-lg bg-white hover:bg-surface-container-high transition-colors disabled:opacity-40" disabled="">
+<span class="material-symbols-outlined text-[18px]" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="p-2 border border-outline-variant rounded-lg bg-white hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-[18px]" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Contextual Insights Bento Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mt-8">
+<div class="lg:col-span-2 bg-surface-container-lowest p-6 border border-outline-variant rounded-xl shadow-sm">
+<h4 class="font-h3 text-h3 text-primary-container mb-6 flex items-center">
+<span class="material-symbols-outlined mr-2" data-icon="trending_up">trending_up</span>
+                        Tren Peminjaman 6 Bulan Terakhir
+                    </h4>
+<!-- Visual representation placeholder -->
+<div class="h-64 flex items-end justify-between px-4 gap-4">
+<div class="flex flex-col items-center flex-1">
+<div class="w-full bg-secondary-fixed rounded-t-lg transition-all duration-500 hover:bg-secondary cursor-pointer" style="height: 60%;"></div>
+<span class="text-label-md mt-2 text-on-surface-variant">Jul</span>
+</div>
+<div class="flex flex-col items-center flex-1">
+<div class="w-full bg-secondary-fixed rounded-t-lg transition-all duration-500 hover:bg-secondary cursor-pointer" style="height: 45%;"></div>
+<span class="text-label-md mt-2 text-on-surface-variant">Agu</span>
+</div>
+<div class="flex flex-col items-center flex-1">
+<div class="w-full bg-secondary-fixed rounded-t-lg transition-all duration-500 hover:bg-secondary cursor-pointer" style="height: 75%;"></div>
+<span class="text-label-md mt-2 text-on-surface-variant">Sep</span>
+</div>
+<div class="flex flex-col items-center flex-1">
+<div class="w-full bg-secondary-fixed rounded-t-lg transition-all duration-500 hover:bg-secondary cursor-pointer" style="height: 85%;"></div>
+<span class="text-label-md mt-2 text-on-surface-variant">Okt</span>
+</div>
+<div class="flex flex-col items-center flex-1">
+<div class="w-full bg-secondary-fixed rounded-t-lg transition-all duration-500 hover:bg-secondary cursor-pointer" style="height: 100%;"></div>
+<span class="text-label-md mt-2 text-on-surface-variant">Nov</span>
+</div>
+<div class="flex flex-col items-center flex-1">
+<div class="w-full bg-secondary-fixed rounded-t-lg transition-all duration-500 hover:bg-secondary cursor-pointer" style="height: 65%;"></div>
+<span class="text-label-md mt-2 text-on-surface-variant">Des</span>
+</div>
+</div>
+</div>
+<div class="bg-primary-container p-6 rounded-xl shadow-lg flex flex-col justify-between text-on-primary relative overflow-hidden">
+<!-- Background aesthetic pattern -->
+<div class="absolute -right-12 -top-12 w-48 h-48 rounded-full bg-secondary-container/10"></div>
+<div class="relative z-10">
+<span class="material-symbols-outlined text-[32px] text-secondary-container mb-4" data-icon="auto_awesome">auto_awesome</span>
+<h4 class="font-h3 text-h3 mb-2">Insight Bulan Ini</h4>
+<p class="font-body-md text-on-primary-container leading-relaxed">
+                            Peminjaman di bulan November meningkat 15% dari rata-rata tahunan, dipicu oleh masa pengerjaan Tugas Akhir semester ganjil.
+                        </p>
+</div>
+<div class="mt-8 relative z-10">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-emerald-400 text-[18px]" data-icon="check_circle">check_circle</span>
+<span class="text-label-md text-on-primary">Saran Tindakan:</span>
+</div>
+<p class="text-body-sm text-on-primary-container">Tambah koleksi buku referensi Metodologi Penelitian untuk kuartal mendatang.</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<script>
+        // Micro-interactions for table rows
+        document.querySelectorAll('tbody tr').forEach(row => {
+            row.addEventListener('mouseenter', () => {
+                row.classList.add('bg-surface-container-low');
+            });
+            row.addEventListener('mouseleave', () => {
+                row.classList.remove('bg-surface-container-low');
+            });
+        });
+
+        // Search Bar Focus Effect
+        const searchInput = document.querySelector('input[type="text"]');
+        const searchContainer = searchInput.parentElement;
+        searchInput.addEventListener('focus', () => {
+            searchContainer.classList.add('ring-2', 'ring-secondary-fixed');
+        });
+        searchInput.addEventListener('blur', () => {
+            searchContainer.classList.remove('ring-2', 'ring-secondary-fixed');
+        });
+    </script>
+</body></html>
